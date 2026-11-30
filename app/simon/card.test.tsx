@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import jsQR from "jsqr";
+import sharp from "sharp";
 import { PNG } from "pngjs";
 import { GET as pngQR } from "./qr.png/route";
 import Card, { metadata } from "./page";
@@ -35,6 +36,22 @@ describe("conference contact card", () => {
     expect(decoded?.data).toBe(await contact().text());
   });
 
+  it.each([240, 360, 780])("keeps the mascot QR readable at %i pixels", async (size) => {
+    for (const response of [await pngQR(), await qr()]) {
+      const { data, info } = await sharp(Buffer.from(await response.arrayBuffer()))
+        .resize(size, size).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+      expect(jsQR(new Uint8ClampedArray(data), info.width, info.height)?.data).toBe(await contact().text());
+      let redPixels = 0;
+      for (let y = Math.floor(size * 0.4); y < size * 0.6; y++) {
+        for (let x = Math.floor(size * 0.4); x < size * 0.6; x++) {
+          const i = (y * size + x) * 4;
+          if (data[i] > 150 && data[i + 1] < 110 && data[i + 2] < 110) redPixels++;
+        }
+      }
+      expect(redPixels).toBeGreaterThan(20);
+    }
+  });
+
   it("exports a complete vCard with CRLF lines and the approved number", async () => {
     const response = contact();
     expect(response.headers.get("Content-Type")).toContain("text/vcard");
@@ -50,30 +67,8 @@ describe("conference contact card", () => {
     const response = await qr();
     expect(response.headers.get("Content-Type")).toContain("image/svg+xml");
     const svg = await response.text();
-    const size = Number(svg.match(/viewBox="0 0 (\d+) /)![1]);
-    const scale = 8;
-    const width = size * scale;
-    const pixels = new Uint8ClampedArray(width * width * 4).fill(255);
-    // qrcode emits horizontal one-module-high strokes; rasterise the actual SVG for an independent decoder.
-    const path = svg.match(/stroke="#000000" d="([^"]+)"/)![1];
-    let x = 0, y = 0;
-    for (const token of path.matchAll(/([Mmh])([\d.]+)(?: ([\d.]+))?/g)) {
-      if (token[1] === "M") { x = Number(token[2]); y = Number(token[3]); }
-      else if (token[1] === "m") { x += Number(token[2]); y += Number(token[3]); }
-      else {
-        const length = Number(token[2]);
-        expect(x).toBeGreaterThanOrEqual(4);
-        expect(y).toBeGreaterThanOrEqual(4);
-        expect(x + length).toBeLessThanOrEqual(size - 4);
-        for (let py = (y - 0.5) * scale; py < (y + 0.5) * scale; py++) {
-          for (let px = x * scale; px < (x + length) * scale; px++) {
-            const offset = (py * width + px) * 4;
-            pixels[offset] = pixels[offset + 1] = pixels[offset + 2] = 0;
-          }
-        }
-        x += length;
-      }
-    }
-    expect(jsQR(pixels, width, width)?.data).toBe(await contact().text());
+    const { data, info } = await sharp(Buffer.from(svg)).resize(780, 780).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    expect(jsQR(new Uint8ClampedArray(data), info.width, info.height)?.data).toBe(await contact().text());
+    expect(svg).toContain('Tiny Robot Company mascot');
   });
 });
