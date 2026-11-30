@@ -31,6 +31,7 @@ Live at **[www.tinyrobotcompany.io](https://www.tinyrobotcompany.io)**.
 | `/blog/` | Build notes (the blog), with an RSS feed at `/blog/feed.xml`. Old `/log/` addresses redirect here (301) |
 | `/blog/<slug>/` | One page per post |
 | `/join/` | One sign-up form for the app betas and the device waitlists (`?for=<slug>` preselects a product) |
+| `/simon/` | Simon’s digital business card, with contact download and QR code |
 | `/legal/` | Legal notice (placeholders until the company is registered) |
 | `/privacy/` | Privacy policy |
 
@@ -88,7 +89,7 @@ Vitest covers:
 - **Data:** services, works and prices.
 - **Logic:** the sign-up form and the GitHub release lookup.
 - **Rendering:** the legal, privacy and join pages, header and footer.
-- **Content guards** ([`app/content.test.ts`](app/content.test.ts)): the former employer is never named, no personal contact details are published, no dead `#` links, external links open safely, and absolute URLs use `www`.
+- **Content guards** ([`app/content.test.ts`](app/content.test.ts)): the former employer is never named, no personal contact details are published except Simon’s explicitly approved mobile on his contact card, no dead `#` links, external links open safely, and absolute URLs use `www`.
 
 ## CI/CD
 
@@ -128,3 +129,14 @@ scripts/           Export check and post-deploy smoke test
 ## Licence
 
 No licence file: © Tiny Robot Company, all rights reserved.
+
+## Conference contact card
+
+Share **https://www.tinyrobotcompany.io/simon/** (keep the `www`: the bare-domain redirect drops paths). The page reuses the studio’s fonts, colours and robot, and provides contact saving, email, phone, LinkedIn and the existing booking destination. Contact details live in `app/data/contact.ts`. Simon approved publishing his personal mobile here until he has a business number.
+
+- `/simon/contact.vcf`: static vCard 3.0, generated at build time with CRLF line endings. Azure serves it as `text/vcard`. Visitors choose to add it to Contacts.
+- `/simon/qr.svg`: static, black-on-white QR image with a four-module quiet zone. Download it from the card or show it on your phone. The test independently decodes the generated image back to the canonical URL. No external QR service or tracking is used.
+- **NFC:** in NFC Tools, choose Write → Add a record → URL/URI, enter the full card URL, then Write and hold the writable NTAG sticker near the phone’s NFC antenna. Store a URL, not a raw vCard. Do not lock the tag. Test it on iPhone and Android after the page is deployed.
+- **NameDrop:** update your iPhone’s My Card with the approved name and contact details; enable Settings → General → AirDrop → Bringing Devices Together. With both phones unlocked, bring the tops together and choose Share. NameDrop shares selected contact fields between compatible Apple devices; it does not distribute this webpage or work with Android. Use the QR or NFC sticker for the full card.
+
+Before the conference, test the live card URL, the vCard import, a camera scan and the programmed sticker on physical phones. Automated QR decoding is not a substitute for these device checks. The existing CI controls are retained for this PR with Simon’s explicit approval; no pipeline or infrastructure changes are included.

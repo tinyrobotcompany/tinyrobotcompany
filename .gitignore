@@ -52,3 +52,7 @@ docs/pricing-analysis.md
 /tools/weekly-brief/out/
 /tools/weekly-brief/**/.*-parts/
 /tools/weekly-brief/__pycache__/
+
+# Local task worktrees and verification artifacts
+.worktrees/
+.artifacts/

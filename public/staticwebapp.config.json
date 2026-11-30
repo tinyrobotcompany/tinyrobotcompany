@@ -44,6 +44,7 @@
     "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
   },
   "mimeTypes": {
-    "webp": "image/webp"
+    "webp": "image/webp",
+    "vcf": "text/vcard; charset=utf-8"
   }
 }

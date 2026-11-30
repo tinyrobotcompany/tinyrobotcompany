@@ -29,8 +29,14 @@ describe("confidentiality", () => {
     expect(occurrences(/forvia|faurecia|siemens/i)).toEqual([]);
   });
 
-  it("never publishes personal contact details", () => {
-    expect(occurrences(/gmail\.com|\+33\s?6/i)).toEqual([]);
+  it("publishes only Simon's explicitly approved personal mobile", () => {
+    expect(occurrences(/gmail\.com/i)).toEqual([]);
+    for (const file of files) {
+      const text = file.path === "app/data/contact.ts"
+        ? file.text.replaceAll("+33631292338", "").replaceAll("+33 6 31 29 23 38", "")
+        : file.text;
+      expect(text, file.path).not.toMatch(/\+33\s?6/i);
+    }
   });
 });
 
