@@ -10,3 +10,10 @@ export const contact = {
   phoneLabel: "+33 6 31 29 23 38",
   url: "https://www.tinyrobotcompany.io/simon/",
 } as const;
+
+export const contactVCard = [
+  "BEGIN:VCARD", "VERSION:3.0", "N:Holmes;Simon;;Dr;",
+  "FN:" + contact.name, "ORG:" + contact.company, "TITLE:" + contact.role,
+  "TEL;TYPE=CELL:" + contact.phone, "EMAIL;TYPE=INTERNET:" + contact.email,
+  "URL:" + contact.url, "END:VCARD", "",
+].join("\r\n");

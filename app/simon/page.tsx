@@ -28,14 +28,14 @@ export default function ContactCard() {
       <div className={styles.layout}>
         <section className={styles.intro} aria-labelledby="name">
           <p className={styles.eyebrow}>SMALL STUDIO. SERIOUS AI.</p>
-          <h1 id="name" aria-label={contact.name}>Dr Simon<br /><em>Holmes.</em></h1>
+          <h1 id="name" aria-label={contact.name}>Dr Simon <em>Holmes</em></h1>
           <p className={styles.role}>{contact.role} <span> / </span> {contact.company}</p>
           <p className={styles.description}>AI strategy, architecture, build &amp; training.<br />From the first conversation to something that works.</p>
           <Image className={styles.robot} src="/brand/mascot.svg" alt="Tiny Robot Company’s red robot" width={180} height={192} priority />
           <p className={styles.greeting}>Good to meet you.</p>
         </section>
         <section className={styles.details} aria-label="Save and share contact details">
-          <a className={styles.primary} href="/simon/contact.vcf">Save my contact <span aria-hidden="true">↓</span></a>
+          <a className={styles.primary} href="/simon/contact.vcf" download="simon-holmes-trc.vcf">Save my contact <span aria-hidden="true">↓</span></a>
           <p className={styles.hint}>Add my details to your phone’s contacts.</p>
           <div className={styles.links}>
             <a href={"mailto:" + contact.email}><span>Email</span>{contact.email}<b aria-hidden="true">↗</b></a>
@@ -44,10 +44,10 @@ export default function ContactCard() {
             <a href={linkedIn.href} target="_blank" rel="noopener noreferrer"><span>Follow</span>Connect on LinkedIn<b aria-hidden="true">↗</b></a>
           </div>
           <div className={styles.share}>
-            <a href="/simon/qr.svg" aria-label="Open the QR code full size">
-              <Image src="/simon/qr.svg" alt="QR code to download Simon’s contact details" width={192} height={192} unoptimized />
+            <a href="/simon/qr.png" aria-label="Open the QR code full size">
+              <Image src="/simon/qr.png" alt="QR code containing Simon’s contact details" width={256} height={256} unoptimized />
             </a>
-            <div><p className={styles.eyebrow}>KEEP IN TOUCH</p><h2>One scan.<br /><em>Let’s talk.</em></h2><p>Open your camera and scan<br />to save my contact.</p><a href="/simon/qr.svg" download="simon-holmes-qr.svg">Download QR code ↓</a></div>
+            <div><p className={styles.eyebrow}>KEEP IN TOUCH</p><h2>One scan.<br /><em>Let’s talk.</em></h2><p>Open your camera and scan<br />to save my contact.</p><a href="/simon/qr.png" download="simon-holmes-qr.png">Download QR code ↓</a></div>
           </div>
         </section>
       </div>

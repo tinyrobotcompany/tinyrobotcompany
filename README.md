@@ -132,11 +132,21 @@ No licence file: © Tiny Robot Company, all rights reserved.
 
 ## Conference contact card
 
-For direct contact sharing, the QR code and NFC sticker both open **https://www.tinyrobotcompany.io/simon/contact.vcf**. The phone previews or downloads the contact file, and the recipient confirms the import; no landing page is required. Keep the `www`: the bare-domain redirect drops paths. The optional page at **https://www.tinyrobotcompany.io/simon/** reuses the studio’s fonts, colours and robot, and provides contact saving, email, phone, LinkedIn and the existing booking destination. Contact details live in `app/data/contact.ts`. Simon approved publishing his personal mobile here until he has a business number.
+The QR contains Simon’s complete vCard, not a website URL. A compatible camera or QR scanner can offer to add the contact directly, without visiting a webpage or needing internet access. The recipient confirms saving it. Contact details live in `app/data/contact.ts` and feed both QR formats and the downloadable vCard. Simon approved publishing his personal mobile here until he has a business number.
 
-- `/simon/contact.vcf`: static vCard 3.0, generated at build time with CRLF line endings. Azure serves it as `text/vcard`. Visitors choose to add it to Contacts.
-- `/simon/qr.svg`: static, black-on-white QR image with a four-module quiet zone. Download it from the card or show it on your phone. The test independently decodes the generated image back to the direct contact-file URL. No external QR service or tracking is used.
-- **NFC:** in NFC Tools, choose Write → Add a record → URL/URI, enter `https://www.tinyrobotcompany.io/simon/contact.vcf`, then Write and hold the writable NTAG sticker near the phone’s NFC antenna. Store a URL, not a raw vCard. Do not lock the tag. Test it on iPhone and Android after the page is deployed.
-- **NameDrop:** update your iPhone’s My Card with the approved name and contact details; enable Settings → General → AirDrop → Bringing Devices Together. With both phones unlocked, bring the tops together and choose Share. NameDrop shares selected contact fields between compatible Apple devices; it does not distribute this webpage or work with Android. Use the QR or NFC sticker for the complete contact file.
+- `/simon/qr.png`: downloadable PNG for Photos, screen sharing and print. The page displays this image. The test independently decodes its pixels to verify the complete vCard payload.
+- `/simon/qr.svg`: vector version with the same embedded vCard, retained for print tooling and previous image links. Both QR formats have a four-module quiet zone.
+- `/simon/contact.vcf`: vCard 3.0 with CRLF line endings, served as `text/vcard` with the explicit download filename `simon-holmes-trc.vcf`. This is the NFC destination. Opening it may launch Contacts or download the file depending on the device/browser. Existing contacts may produce duplicate/import prompts.
+- `/simon/`: optional branded page displaying the QR, contact download, email, phone, LinkedIn and booking links. Scanning the QR does not navigate to this page.
 
-Before the conference, test the live card URL, the vCard import, a camera scan and the programmed sticker on physical phones. Automated QR decoding is not a substitute for these device checks. The existing CI controls are retained for this PR with Simon’s explicit approval; no pipeline or infrastructure changes are included.
+### NFC sticker
+
+In NFC Tools, choose Write → Add a record → URL/URI and enter **https://www.tinyrobotcompany.io/simon/contact.vcf**. Choose Write and hold the writable NTAG sticker near the top of the iPhone until writing succeeds. Read it back to confirm that exact URL. Do not permanently lock it during testing. Keep `www`: the bare-domain redirect drops paths.
+
+The NFC sticker uses the direct contact-file URL because iPhone background NFC reading uses URI records; a raw vCard NFC record does not provide the same built-in experience. The phone can open a browser to retrieve/import the contact file. There is no TRC landing page in this flow, but NFC still needs the file deployed and internet access. The receiving phone determines the final import interface. Apple reference: https://developer.apple.com/documentation/corenfc/adding-support-for-background-tag-reading
+
+### NameDrop and verification
+
+Update the iPhone’s My Card with the approved details and enable Settings → General → AirDrop → Bringing Devices Together. With both compatible iPhones unlocked, bring their tops together and choose Share. NameDrop is separate Apple contact sharing and does not work with Android.
+
+To test before deployment, display the local PNG on the Mac and scan it with a phone camera: the QR carries the contact data itself. After deployment, test the NFC sticker and contact-file import on iPhone and Android. Automated decoding does not prove every phone’s import UI. The current CI controls are retained with Simon’s explicit approval; no workflows or infrastructure are changed.

@@ -2,6 +2,12 @@
   "trailingSlash": "auto",
   "routes": [
     {
+      "route": "/simon/contact.vcf",
+      "headers": {
+        "Content-Disposition": "attachment; filename=\"simon-holmes-trc.vcf\""
+      }
+    },
+    {
       "route": "/log/no-ai-keys-on-devices*",
       "redirect": "/blog/no-ai-keys-on-devices/",
       "statusCode": 301
