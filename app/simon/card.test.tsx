@@ -27,7 +27,7 @@ describe("conference contact card", () => {
     expect(lines.every(line => Buffer.byteLength(line) <= 75)).toBe(true);
   });
 
-  it("produces a scannable QR with the canonical URL and a four-module quiet zone", async () => {
+  it("opens the contact file directly from a scannable QR with a four-module quiet zone", async () => {
     const response = await qr();
     expect(response.headers.get("Content-Type")).toContain("image/svg+xml");
     const svg = await response.text();
@@ -55,6 +55,6 @@ describe("conference contact card", () => {
         x += length;
       }
     }
-    expect(jsQR(pixels, width, width)?.data).toBe(url);
+    expect(jsQR(pixels, width, width)?.data).toBe("https://www.tinyrobotcompany.io/simon/contact.vcf");
   });
 });

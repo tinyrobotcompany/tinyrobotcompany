@@ -45,9 +45,9 @@ export default function ContactCard() {
           </div>
           <div className={styles.share}>
             <a href="/simon/qr.svg" aria-label="Open the QR code full size">
-              <Image src="/simon/qr.svg" alt="QR code for Simon’s contact page" width={192} height={192} unoptimized />
+              <Image src="/simon/qr.svg" alt="QR code to download Simon’s contact details" width={192} height={192} unoptimized />
             </a>
-            <div><p className={styles.eyebrow}>KEEP IN TOUCH</p><h2>One scan.<br /><em>Let’s talk.</em></h2><p>Open your camera and scan<br />to keep this card.</p><a href="/simon/qr.svg" download="simon-holmes-qr.svg">Download QR code ↓</a></div>
+            <div><p className={styles.eyebrow}>KEEP IN TOUCH</p><h2>One scan.<br /><em>Let’s talk.</em></h2><p>Open your camera and scan<br />to save my contact.</p><a href="/simon/qr.svg" download="simon-holmes-qr.svg">Download QR code ↓</a></div>
           </div>
         </section>
       </div>
