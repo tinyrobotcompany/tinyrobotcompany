@@ -1,0 +1,71 @@
+{
+  "formatVersion": 1,
+  "passTypeIdentifier": "pass.io.tinyrobotcompany.businesscard",
+  "serialNumber": "trc-simon-holmes-businesscard",
+  "teamIdentifier": "2PA85SU4UQ",
+  "organizationName": "Tiny Robot Company",
+  "description": "Business card — Dr Simon Holmes, founder of Tiny Robot Company",
+  "logoText": "Tiny Robot Company",
+  "backgroundColor": "rgb(10, 10, 10)",
+  "foregroundColor": "rgb(237, 237, 238)",
+  "labelColor": "rgb(239, 94, 78)",
+  "sharingProhibited": false,
+  "barcodes": [
+    {
+      "format": "PKBarcodeFormatQR",
+      "message": "BEGIN:VCARD\r\nVERSION:3.0\r\nN:Holmes;Simon;;Dr;\r\nFN:Dr Simon Holmes\r\nORG:Tiny Robot Company\r\nTITLE:Founder\r\nTEL;TYPE=CELL:+33631292338\r\nEMAIL;TYPE=INTERNET:hello@tinyrobotcompany.io\r\nURL:https://www.tinyrobotcompany.io/\r\nEND:VCARD\r\n",
+      "messageEncoding": "utf-8",
+      "altText": "Scan to save my contact"
+    }
+  ],
+  "generic": {
+    "primaryFields": [
+      {
+        "key": "name",
+        "label": "FOUNDER",
+        "value": "Dr Simon Holmes"
+      }
+    ],
+    "secondaryFields": [
+      {
+        "key": "email",
+        "label": "EMAIL",
+        "value": "hello@tinyrobotcompany.io"
+      }
+    ],
+    "auxiliaryFields": [
+      {
+        "key": "phone",
+        "label": "MOBILE",
+        "value": "+33 6 31 29 23 38"
+      }
+    ],
+    "backFields": [
+      {
+        "key": "about",
+        "label": "TINY ROBOT COMPANY",
+        "value": "Small studio. Serious AI, built to work.\nAI strategy, architecture, build and training."
+      },
+      {
+        "key": "website",
+        "label": "WEBSITE",
+        "value": "https://www.tinyrobotcompany.io/"
+      },
+      {
+        "key": "booking",
+        "label": "BOOK AN INTRO CALL",
+        "value": "https://cal.com/tinyrobotcompany001/30min"
+      },
+      {
+        "key": "linkedin",
+        "label": "LINKEDIN",
+        "value": "https://www.linkedin.com/in/simon-holmes-phd/"
+      },
+      {
+        "key": "sharing",
+        "label": "SHARE YOUR CONTACT",
+        "value": "Show the QR code to another person’s camera. It contains the contact details directly and works without a website. Sharing this Wallet pass sends the pass itself."
+      }
+    ]
+  }
+}

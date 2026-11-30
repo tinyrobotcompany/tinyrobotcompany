@@ -136,17 +136,23 @@ The QR contains Simon’s complete vCard, not a website URL. A compatible camera
 
 - `/simon/qr.png`: downloadable PNG for Photos, screen sharing and print. The page displays this image. The test independently decodes its pixels to verify the complete vCard payload.
 - `/simon/qr.svg`: vector version with the same embedded vCard, retained for print tooling and previous image links. Both QR formats have a four-module quiet zone.
-- `/simon/contact.vcf`: vCard 3.0 with CRLF line endings, served as `text/vcard` with the explicit download filename `simon-holmes-trc.vcf`. This is the NFC destination. Opening it may launch Contacts or download the file depending on the device/browser. Existing contacts may produce duplicate/import prompts.
+- `/simon/contact.vcf`: vCard 3.0 with CRLF line endings, served as `text/vcard` with the explicit download filename `simon-holmes-trc.vcf`. Opening it may launch Contacts or download the file depending on the device/browser. Existing contacts may produce duplicate/import prompts.
 - `/simon/`: optional branded page displaying the QR, contact download, email, phone, LinkedIn and booking links. Scanning the QR does not navigate to this page.
 
 ### NFC sticker
 
-In NFC Tools, choose Write → Add a record → URL/URI and enter **https://www.tinyrobotcompany.io/simon/contact.vcf**. Choose Write and hold the writable NTAG sticker near the top of the iPhone until writing succeeds. Read it back to confirm that exact URL. Do not permanently lock it during testing. Keep `www`: the bare-domain redirect drops paths.
+In NFC Tools, choose Write → Add a record → URL/URI and enter **https://www.tinyrobotcompany.io/simon/**. Choose Write and hold the writable NTAG sticker near the top of the iPhone until writing succeeds. Read it back to confirm that exact URL. Do not permanently lock it during testing. Keep `www`: the bare-domain redirect drops paths.
 
-The NFC sticker uses the direct contact-file URL because iPhone background NFC reading uses URI records; a raw vCard NFC record does not provide the same built-in experience. The phone can open a browser to retrieve/import the contact file. There is no TRC landing page in this flow, but NFC still needs the file deployed and internet access. The receiving phone determines the final import interface. Apple reference: https://developer.apple.com/documentation/corenfc/adding-support-for-background-tag-reading
+The NFC sticker opens the branded contact page as the agreed fallback. Direct contact-file NFC did not provide the desired import experience on Simon’s iPhone. iPhone background NFC reading uses URI records; a raw vCard NFC record does not provide built-in contact import. Use the QR for an offline contact payload. NFC needs internet access and the page deployed. Apple reference: https://developer.apple.com/documentation/corenfc/adding-support-for-background-tag-reading
 
 ### NameDrop and verification
 
 Update the iPhone’s My Card with the approved details and enable Settings → General → AirDrop → Bringing Devices Together. With both compatible iPhones unlocked, bring their tops together and choose Share. NameDrop is separate Apple contact sharing and does not work with Android.
 
 To test before deployment, display the local PNG on the Mac and scan it with a phone camera: the QR carries the contact data itself. After deployment, test the NFC sticker and contact-file import on iPhone and Android. Automated decoding does not prove every phone’s import UI. The current CI controls are retained with Simon’s explicit approval; no workflows or infrastructure are changed.
+
+### Apple Wallet and branded QR images
+
+The [signed Wallet card and signing procedure](wallet/README.md) preserve Simon’s approved iPhone pass. The private signing key stays in Keychain. Wallet keeps its native QR because Apple does not expose mascot overlays.
+
+The website, downloadable PNG and printable SVG share a high-error-correction QR with a small central robot. Tests rasterize and decode both finished images at 240, 360 and 780 pixels to verify the complete contact payload. Scan on the intended phones before printing; software decoding does not guarantee every camera, lighting condition or print size.
