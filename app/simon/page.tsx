@@ -28,7 +28,7 @@ export default function ContactCard() {
       <div className={styles.layout}>
         <section className={styles.intro} aria-labelledby="name">
           <p className={styles.eyebrow}>SMALL STUDIO. SERIOUS AI.</p>
-          <h1 id="name" aria-label={contact.name}>Dr Simon <em>Holmes</em></h1>
+          <h1 id="name" aria-label={contact.name}>Dr <em>Simon</em> Holmes</h1>
           <p className={styles.role}>{contact.role} <span> / </span> {contact.company}</p>
           <p className={styles.description}>AI strategy, architecture, build &amp; training.<br />From the first conversation to something that works.</p>
           <Image className={styles.robot} src="/brand/mascot.svg" alt="Tiny Robot Company’s red robot" width={180} height={192} priority />

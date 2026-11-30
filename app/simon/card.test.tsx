@@ -19,6 +19,7 @@ describe("conference contact card", () => {
     expect(metadata.alternates).toEqual({ canonical: url });
     const heading = html.match(/<h1[^>]*>(.*?)<\/h1>/)![1];
     expect(heading).not.toMatch(/<br/);
+    expect(heading).toBe("Dr <em>Simon</em> Holmes");
     expect(heading.replace(/<[^>]*>/g, "")).toBe("Dr Simon Holmes");
   });
 
@@ -40,7 +41,7 @@ describe("conference contact card", () => {
     expect(response.headers.get("Content-Disposition")).toBe('attachment; filename="simon-holmes-trc.vcf"');
     const text = await response.text();
     const lines = text.split("\r\n");
-    expect(lines).toEqual(expect.arrayContaining(["BEGIN:VCARD", "VERSION:3.0", "N:Holmes;Simon;;Dr;", "FN:Dr Simon Holmes", "ORG:Tiny Robot Company", "TITLE:Founder", "TEL;TYPE=CELL:+33631292338", "EMAIL;TYPE=INTERNET:" + EMAIL, "URL:" + url, "END:VCARD"]));
+    expect(lines).toEqual(expect.arrayContaining(["BEGIN:VCARD", "VERSION:3.0", "N:Holmes;Simon;;Dr;", "FN:Dr Simon Holmes", "ORG:Tiny Robot Company", "TITLE:Founder", "TEL;TYPE=CELL:+33631292338", "EMAIL;TYPE=INTERNET:" + EMAIL, "URL:https://www.tinyrobotcompany.io/", "END:VCARD"]));
     expect(text.replaceAll("\r\n", "")).not.toMatch(/[\r\n]/);
     expect(lines.every(line => Buffer.byteLength(line) <= 75)).toBe(true);
   });
