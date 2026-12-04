@@ -1,0 +1,14 @@
+{
+ "slides": [
+  {"type": "cover", "label": "WEEKLY BRIEF #1", "title": "The EU AI Act,\n*date by date*", "text": "New rules applied\non 2 December. Here's\nwhere it all stands."},
+  {"type": "point", "label": "1 AUGUST 2024", "title": "In force", "subtitle": "The AI Act becomes law", "text": "The clock starts.\nMost rules apply later, in stages."},
+  {"type": "point", "label": "2 FEBRUARY 2025", "title": "First bans", "subtitle": "Prohibited AI practices", "text": "Some uses of AI are banned outright.\nAI literacy rules also start."},
+  {"type": "point", "label": "2 AUGUST 2025", "title": "Big models", "subtitle": "General-purpose AI rules", "text": "Rules for the companies\nthat build the large AI models\nbehind many AI tools."},
+  {"type": "point", "label": "2 AUGUST 2026", "title": "Most rules", "subtitle": "General application date", "text": "Including transparency:\nchatbots must say they are AI,\ndeepfakes must be labelled."},
+  {"type": "point", "label": "2 DECEMBER 2026 · NEW", "title": "This week", "subtitle": "Two changes now apply", "text": "Older generative AI tools must mark\nwhat they make, machine-readably.\nAI \"nudify\" and abuse-image tools\nare banned in the EU."},
+  {"type": "point", "label": "2 DECEMBER 2027 · POSTPONED", "title": "High-risk AI", "subtitle": "Annex III: hiring, credit, education…", "text": "Was due August 2026.\nThe Digital Omnibus moved it."},
+  {"type": "point", "label": "2 AUGUST 2028 · POSTPONED", "title": "AI in products", "subtitle": "Annex I: regulated products", "text": "High-risk AI built into products\nlike medical devices.\nWas due August 2027."},
+  {"type": "point", "label": "WHAT TO DO NOW", "title": "4 quick checks", "text": "1. List the AI tools you use.\n2. Your chatbot says it's an AI.\n3. Label deepfakes, keep AI marks.\n4. Ask suppliers about the Act.", "tip": "Not legal advice."},
+  {"type": "cta", "title": "One clear AI\nbriefing a week", "text": "*Follow* @tinyrobotcompany\nand get the Weekly Brief:\nnewsletter link in bio."}
+ ]
+}
