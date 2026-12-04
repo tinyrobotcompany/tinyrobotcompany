@@ -1,0 +1,164 @@
+{
+ "duration": 41.5,
+ "footer_at": 37.5,
+ "wink_at": 35.6,
+ "scenes": [
+  {
+   "start": 0,
+   "robot": "center",
+   "face": "happy",
+   "wave": true
+  },
+  {
+   "start": 4,
+   "robot": "top",
+   "face": "focus",
+   "nod": true
+  },
+  {
+   "start": 14,
+   "robot": "top",
+   "face": "focus",
+   "nod": true
+  },
+  {
+   "start": 25,
+   "robot": "top",
+   "face": "focus",
+   "nod": true
+  },
+  {
+   "start": 33,
+   "robot": "center",
+   "face": "happy"
+  }
+ ],
+ "texts": [
+  {
+   "text": "Why are legs\nso hard for robots?",
+   "style": "headline",
+   "y": 290,
+   "in": 0.5,
+   "out": 4
+  },
+  {
+   "text": "LG is about to find out.",
+   "style": "sub",
+   "y": 590,
+   "in": 1.6,
+   "out": 4
+  },
+  {
+   "text": "THE NEWS",
+   "style": "label",
+   "y": 790,
+   "in": 4.4,
+   "out": 14
+  },
+  {
+   "text": "CLOiD",
+   "style": "term",
+   "y": 850,
+   "in": 4.7,
+   "out": 14
+  },
+  {
+   "text": "LG's home robot gets legs",
+   "style": "termsub",
+   "y": 1040,
+   "in": 5.3,
+   "out": 14
+  },
+  {
+   "text": "LG says it will show a two-legged\nversion at CES in January.\nThe first one rolled on wheels.",
+   "style": "body",
+   "y": 1140,
+   "in": 6.4,
+   "out": 14
+  },
+  {
+   "text": "DID YOU KNOW?",
+   "style": "label",
+   "y": 790,
+   "in": 14.4,
+   "out": 25
+  },
+  {
+   "text": "Balance",
+   "style": "term",
+   "y": 850,
+   "in": 14.7,
+   "out": 25
+  },
+  {
+   "text": "Walking = controlled falling",
+   "style": "termsub",
+   "y": 1040,
+   "in": 15.3,
+   "out": 25
+  },
+  {
+   "text": "On two legs, a robot has to\ncorrect its balance constantly.\nWheels just… stay put.",
+   "style": "body",
+   "y": 1140,
+   "in": 16.4,
+   "out": 25
+  },
+  {
+   "text": "WHY BOTHER?",
+   "style": "label",
+   "y": 790,
+   "in": 25.4,
+   "out": 33
+  },
+  {
+   "text": "Stairs",
+   "style": "term",
+   "y": 850,
+   "in": 25.7,
+   "out": 33
+  },
+  {
+   "text": "Where legs win",
+   "style": "termsub",
+   "y": 1040,
+   "in": 26.3,
+   "out": 33
+  },
+  {
+   "text": "Legs can climb steps\nand step over things on the floor.\nWheels can't.",
+   "style": "body",
+   "y": 1140,
+   "in": 27.4,
+   "out": 33
+  },
+  {
+   "text": "Me? I'm happy on my desk.",
+   "style": "tip",
+   "y": 1340,
+   "in": 30.5,
+   "out": 33
+  },
+  {
+   "text": "Robot news,\nevery week.",
+   "style": "headline",
+   "y": 270,
+   "in": 33.6,
+   "out": 41.5
+  },
+  {
+   "text": "AI & robotics, explained simply.",
+   "style": "sub",
+   "y": 545,
+   "in": 34.8,
+   "out": 41.5
+  },
+  {
+   "text": "*Follow* for more.",
+   "style": "cta",
+   "y": 625,
+   "in": 36.2,
+   "out": 41.5
+  }
+ ]
+}

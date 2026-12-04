@@ -29,6 +29,103 @@ export type Post = {
 /** Every post, including hidden ones. The site uses `posts` below. */
 export const allPosts: Post[] = [
   {
+    slug: "weekly-brief-1-eu-ai-act",
+    title: "Weekly Brief #1: where the EU AI Act stands now",
+    date: "2026-12-07",
+    summary:
+      "New EU AI Act rules applied on 2 December: machine-readable marks on AI-generated content and a ban on AI 'nudify' tools. Here's the full timeline, what was postponed and a short checklist for small and mid-sized businesses. Plus AI shoppers on Cyber Monday and a robot learning to walk.",
+    tags: ["Weekly Brief"],
+    works: [],
+    body: [
+      {
+        type: "p",
+        text: "Welcome to the first Weekly Brief: the AI and robotics news that matters, in plain English, and what it means for your business. This week, new parts of the EU AI Act started to apply, so we lead with a clear map of where the law stands. Then: AI assistants sending shoppers to online stores, and a home robot getting legs.",
+      },
+      { type: "h", text: "1. The EU AI Act: what changed on 2 December" },
+      {
+        type: "p",
+        text: "What happened: two changes made by the \"Digital Omnibus on AI\" (Regulation (EU) 2026/1744, in force since 27 July 2026) started to apply on 2 December 2026. First, providers of generative AI systems that were already on the market before 2 August 2026 must now mark what their tools produce (images, audio, video, text) in a machine-readable way, under Article 50(2). Tools launched after 2 August already had to. Second, new bans apply to AI systems that generate non-consensual intimate images of identifiable people (so-called \"nudify\" tools) and child sexual abuse material. The Commission says such systems cannot be placed on the EU market, put into service or used in the EU, and has opened a consultation on draft guidelines until 8 January 2027.",
+      },
+      {
+        type: "p",
+        text: "Why it matters: \"machine-readable marking\" means an invisible tag, such as a watermark or metadata, that software can read to tell that content was made by AI. It's the technical backbone for spotting AI content at scale. The new bans close a gap that had been widely criticised, and breaches of the AI Act's prohibitions carry the Act's highest fines: up to EUR 35 million or 7% of worldwide annual turnover.",
+      },
+      { type: "h", text: "The full timeline" },
+      {
+        type: "list",
+        items: [
+          "1 August 2024: the AI Act entered into force.",
+          "2 February 2025: the first bans on prohibited AI practices and the AI literacy rules applied.",
+          "2 August 2025: rules for providers of general-purpose AI models (the large models behind many AI tools) applied.",
+          "2 August 2026: most of the Act applied, including the transparency rules of Article 50 (for example, telling people they are talking to a chatbot and labelling deepfakes).",
+          "2 December 2026: Article 50(2) marking for generative AI systems already on the market before 2 August 2026, and the new bans on 'nudify' and child abuse material tools.",
+          "2 December 2027 (postponed): rules for stand-alone high-risk AI systems listed in Annex III, such as AI used in recruitment, credit or education. Originally due 2 August 2026.",
+          "2 August 2028 (postponed): rules for high-risk AI built into products covered by EU safety laws (Annex I), such as medical devices. Originally due 2 August 2027.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Other Omnibus changes that matter to smaller firms: the simplifications already granted to SMEs (such as simplified technical documentation and proportionate penalties) are extended to small mid-cap companies. And the AI literacy duty has been softened: instead of having to ensure a sufficient level of AI literacy among staff, companies are expected to take measures to support it, with the Commission and Member States providing practical examples.",
+      },
+      {
+        type: "p",
+        text: "What it means for your business: if you use AI for marketing content, don't strip the AI marks from the files your tools produce, and label realistic deepfake images, audio or video. If you run a chatbot, make sure people know they are talking to an AI. If you buy AI tools, ask your suppliers how they meet the Act. And if you use AI in hiring, credit or similar decisions, the postponed high-risk rules give you until December 2027 to prepare, not to forget.",
+      },
+      { type: "h", text: "A short checklist" },
+      {
+        type: "list",
+        items: [
+          "List the AI tools your team uses, and what for.",
+          "Check that your website or customer chatbot clearly says it is an AI.",
+          "Keep AI marks on generated content, and label deepfakes you publish.",
+          "Ask each AI supplier how their tool meets the AI Act, including Article 50.",
+          "Give the people who use AI some basic training.",
+          "If AI plays a part in hiring, credit or education decisions, start preparing for 2 December 2027.",
+        ],
+      },
+      { type: "p", text: "This is general information, not legal advice." },
+      { type: "h", text: "2. AI assistants are sending shoppers to online stores" },
+      {
+        type: "p",
+        text: "What happened: Adobe reported on 1 December that US shoppers spent a record $15.6 billion online on Cyber Monday, up 9.5% on last year. Traffic to US retail sites from generative AI services (people clicking a link from an AI assistant) rose 91% year on year, and Adobe says those visits converted into purchases 72% more often than other traffic.",
+      },
+      {
+        type: "p",
+        text: "Why it matters: more people now start their shopping by asking an AI assistant rather than a search engine. What it means for your business: the AI assistant is becoming a shop window. Clear, accurate product pages, prices and stock information make it easier for these tools to recommend you correctly.",
+      },
+      { type: "h", text: "3. LG's home robot is getting legs" },
+      {
+        type: "p",
+        text: "What happened: LG said this week that it will show a two-legged version of its CLOiD home robot at CES 2027 in Las Vegas in January. The first CLOiD, shown at CES 2026, moved on wheels. LG has not given specifications, a price or a release date.",
+      },
+      {
+        type: "p",
+        text: "Why it matters: walking is hard for robots. On two legs, a robot must correct its balance constantly, while wheels are naturally stable. Legs are worth the trouble because homes and workplaces have steps and clutter. What it means for your business: humanoid robots are still at the demo stage; it's a space to watch, not to buy into yet.",
+      },
+      { type: "h", text: "One thing to try this week" },
+      {
+        type: "p",
+        text: "Spend ten minutes listing every AI tool your team uses, from chatbots to image generators. It's the first step of the checklist above, and most people find a few they'd forgotten.",
+      },
+      { type: "h", text: "Sources" },
+      {
+        type: "list",
+        items: [
+          "European Commission, AI Act Service Desk, timeline: https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act",
+          "Regulation (EU) 2026/1744 (Digital Omnibus on AI), EUR-Lex: https://eur-lex.europa.eu/eli/reg/2026/1744/oj",
+          "European Parliament, 16 June 2026: https://www.europarl.europa.eu/news/en/press-room/20260611IPR45207/ai-act-ep-approves-simplification-measures-and-nudifier-app-ban",
+          "European Commission, Code of Practice on marking and labelling AI-generated content: https://digital-strategy.ec.europa.eu/en/news/commission-publishes-code-practice-marking-and-labelling-ai-generated-content",
+          "White & Case, EU AI Omnibus enters into force: https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act",
+          "Gibson Dunn, EU AI Act Omnibus agreement: https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/",
+          "The Sofia Globe, 2 December 2026, EU ban on AI 'nudification' apps starts to apply: https://sofiaglobe.com/2026/12/02/eu-ban-on-ai-nudification-apps-starts-to-apply/",
+          "Adobe, 1 December 2026, Cyber Monday: https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record",
+          "Digital Trends, 1 December 2026, LG bipedal CLOiD: https://www.digitaltrends.com/home/lg-cloid-bipedal-humanoid-robot-ces-2027/",
+          "Robotics & Automation News, 3 December 2026: https://roboticsandautomationnews.com/2026/12/03/lg-to-unveil-bipedal-humanoid-robot-cloid-at-ces-2027/107985",
+        ],
+      },
+    ],
+  },
+  {
     slug: "no-ai-keys-on-devices",
     title: "Why my apps never hold an AI key",
     date: "2026-11-17",

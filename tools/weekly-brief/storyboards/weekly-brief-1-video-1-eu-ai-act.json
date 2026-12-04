@@ -1,0 +1,157 @@
+{
+ "duration": 41.5,
+ "footer_at": 37.5,
+ "wink_at": 35.6,
+ "scenes": [
+  {
+   "start": 0,
+   "robot": "center",
+   "face": "happy",
+   "wave": true
+  },
+  {
+   "start": 4,
+   "robot": "top",
+   "face": "focus",
+   "nod": true
+  },
+  {
+   "start": 14,
+   "robot": "top",
+   "face": "focus",
+   "nod": true
+  },
+  {
+   "start": 23,
+   "robot": "top",
+   "face": "focus",
+   "nod": true
+  },
+  {
+   "start": 33,
+   "robot": "center",
+   "face": "happy"
+  }
+ ],
+ "texts": [
+  {
+   "text": "New EU AI rules\nstarted this week.",
+   "style": "headline",
+   "y": 290,
+   "in": 0.5,
+   "out": 4
+  },
+  {
+   "text": "Here's what changed\non 2 December.",
+   "style": "sub",
+   "y": 590,
+   "in": 1.6,
+   "out": 4
+  },
+  {
+   "text": "CHANGE 01 / 02",
+   "style": "label",
+   "y": 790,
+   "in": 4.4,
+   "out": 14
+  },
+  {
+   "text": "AI labels",
+   "style": "term",
+   "y": 850,
+   "in": 4.7,
+   "out": 14
+  },
+  {
+   "text": "Machine-readable marks",
+   "style": "termsub",
+   "y": 1040,
+   "in": 5.3,
+   "out": 14
+  },
+  {
+   "text": "Generative AI tools already on sale\nbefore August must now tag\nwhat they make, so software can spot it.",
+   "style": "body",
+   "y": 1140,
+   "in": 6.4,
+   "out": 14
+  },
+  {
+   "text": "CHANGE 02 / 02",
+   "style": "label",
+   "y": 790,
+   "in": 14.4,
+   "out": 23
+  },
+  {
+   "text": "New ban",
+   "style": "term",
+   "y": 850,
+   "in": 14.7,
+   "out": 23
+  },
+  {
+   "text": "AI \"nudify\" tools",
+   "style": "termsub",
+   "y": 1040,
+   "in": 15.3,
+   "out": 23
+  },
+  {
+   "text": "AI tools that make fake\nintimate images of real people,\nor child abuse images,\nare now banned in the EU.",
+   "style": "body",
+   "y": 1140,
+   "in": 16.4,
+   "out": 23
+  },
+  {
+   "text": "STILL TO COME",
+   "style": "label",
+   "y": 790,
+   "in": 23.4,
+   "out": 33
+  },
+  {
+   "text": "Postponed",
+   "style": "term",
+   "y": 850,
+   "in": 23.7,
+   "out": 33
+  },
+  {
+   "text": "by the Digital Omnibus",
+   "style": "termsub",
+   "y": 1040,
+   "in": 24.3,
+   "out": 33
+  },
+  {
+   "text": "Dec 2027: high-risk AI rules\n(hiring, credit, education).\nAug 2028: high-risk AI\nin regulated products.",
+   "style": "body",
+   "y": 1140,
+   "in": 25.4,
+   "out": 33
+  },
+  {
+   "text": "Pico Pie checked:\nnot a deepfake.",
+   "style": "headline",
+   "y": 270,
+   "in": 33.6,
+   "out": 41.5
+  },
+  {
+   "text": "Just very shiny.",
+   "style": "sub",
+   "y": 545,
+   "in": 34.8,
+   "out": 41.5
+  },
+  {
+   "text": "*Follow* for the Weekly Brief.",
+   "style": "cta",
+   "y": 625,
+   "in": 36.2,
+   "out": 41.5
+  }
+ ]
+}

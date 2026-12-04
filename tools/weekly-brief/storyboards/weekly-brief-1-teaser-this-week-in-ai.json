@@ -1,0 +1,158 @@
+{
+ "duration": 40.5,
+ "footer_at": 36.5,
+ "wink_at": 35,
+ "header_right": "THIS WEEK IN AI",
+ "scenes": [
+  {
+   "start": 0,
+   "robot": "center",
+   "face": "happy",
+   "wave": true
+  },
+  {
+   "start": 4,
+   "robot": "top",
+   "face": "focus",
+   "nod": true
+  },
+  {
+   "start": 14,
+   "robot": "top",
+   "face": "focus",
+   "nod": true
+  },
+  {
+   "start": 23,
+   "robot": "top",
+   "face": "focus",
+   "nod": true
+  },
+  {
+   "start": 32,
+   "robot": "center",
+   "face": "happy"
+  }
+ ],
+ "texts": [
+  {
+   "text": "This week in AI,\nin 40 seconds.",
+   "style": "headline",
+   "y": 290,
+   "in": 0.5,
+   "out": 4
+  },
+  {
+   "text": "Ready? Go.",
+   "style": "sub",
+   "y": 590,
+   "in": 1.6,
+   "out": 4
+  },
+  {
+   "text": "STORY 01 / 02 · EU",
+   "style": "label",
+   "y": 790,
+   "in": 4.4,
+   "out": 14
+  },
+  {
+   "text": "New ban",
+   "style": "term",
+   "y": 850,
+   "in": 4.7,
+   "out": 14
+  },
+  {
+   "text": "AI \"nudify\" tools",
+   "style": "termsub",
+   "y": 1040,
+   "in": 5.3,
+   "out": 14
+  },
+  {
+   "text": "Since 2 December, AI tools that make\nfake intimate images of real people,\nor child abuse images,\nare banned in the EU.",
+   "style": "body",
+   "y": 1140,
+   "in": 6.4,
+   "out": 14
+  },
+  {
+   "text": "STORY 02 / 02 · SHOPPING",
+   "style": "label",
+   "y": 790,
+   "in": 14.4,
+   "out": 23
+  },
+  {
+   "text": "+91%",
+   "style": "term",
+   "y": 850,
+   "in": 14.7,
+   "out": 23
+  },
+  {
+   "text": "AI traffic to US shops",
+   "style": "termsub",
+   "y": 1040,
+   "in": 15.3,
+   "out": 23
+  },
+  {
+   "text": "On Cyber Monday, visits from AI\nassistants to US retail sites rose 91%\non last year, says Adobe.",
+   "style": "body",
+   "y": 1140,
+   "in": 16.4,
+   "out": 23
+  },
+  {
+   "text": "ONE IDEA, SIMPLY",
+   "style": "label",
+   "y": 790,
+   "in": 23.4,
+   "out": 32
+  },
+  {
+   "text": "Watermark",
+   "style": "term",
+   "y": 850,
+   "in": 23.7,
+   "out": 32
+  },
+  {
+   "text": "An invisible \"made by AI\" tag",
+   "style": "termsub",
+   "y": 1040,
+   "in": 24.3,
+   "out": 32
+  },
+  {
+   "text": "Hidden in a file, it lets software\ntell that a picture or video\nwas made by AI.",
+   "style": "body",
+   "y": 1140,
+   "in": 25.4,
+   "out": 32
+  },
+  {
+   "text": "EU rules now ask AI tools for it.",
+   "style": "tip",
+   "y": 1340,
+   "in": 28.5,
+   "out": 32
+  },
+  {
+   "text": "Tomorrow morning:\nthe first Weekly Brief.",
+   "style": "headline",
+   "y": 270,
+   "in": 32.6,
+   "out": 40.5
+  },
+  {
+   "text": "Link in my bio.",
+   "style": "cta",
+   "y": 545,
+   "in": 34,
+   "out": 40.5
+  }
+ ]
+}
