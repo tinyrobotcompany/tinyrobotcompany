@@ -24,7 +24,18 @@ export type Post = {
   body: Block[];
   /** Hidden from the blog and the RSS feed (e.g. its project is hidden). */
   hidden?: boolean;
+  /**
+   * Embargo: the post stays out of the site and the feed until this moment
+   * (ISO date-time with offset, e.g. "2026-12-14T07:30:00+01:00"). The site is
+   * a static export, so the post appears at the first build after this time;
+   * the deploy workflow rebuilds on Monday mornings for this.
+   */
+  publishAt?: string;
 };
+
+/** True once a post may be shown: not hidden, and past its embargo if it has one. */
+export const isPublished = (p: Post, now: number = Date.now()) =>
+  !p.hidden && (p.publishAt === undefined || Date.parse(p.publishAt) <= now);
 
 /** Every post, including hidden ones. The site uses `posts` below. */
 export const allPosts: Post[] = [
@@ -264,7 +275,7 @@ export const allPosts: Post[] = [
 ];
 
 /** The posts shown on the site, newest first. */
-export const posts: Post[] = allPosts.filter((p) => !p.hidden);
+export const posts: Post[] = allPosts.filter((p) => isPublished(p));
 
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
 

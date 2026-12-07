@@ -11,10 +11,13 @@ on:
       - 'infrastructure/**'
       - '.github/workflows/deploy-infrastructure.yml'
       - '**.md'
-  # Weekly rebuild so project version labels (read from GitHub releases at
-  # build time) stay current even when the site itself hasn't changed.
+  # Monday-morning rebuilds. They publish embargoed blog posts (publishAt in
+  # app/data/blog.ts, e.g. the Weekly Brief at 07:30 Paris) and keep project
+  # version labels (read from GitHub releases at build time) current.
+  # Cron is UTC: 05:32 is 07:32 Paris in summer, 06:32 is 07:32 Paris in
+  # winter, and 07:32 is a late safety net if a scheduled run is delayed.
   schedule:
-    - cron: '0 6 * * 1'
+    - cron: '32 5,6,7 * * 1'
   workflow_dispatch:
 
 concurrency:
