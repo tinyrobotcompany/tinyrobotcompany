@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { allPosts, formatDate, getPost, posts, postsForWork } from "./blog";
+import { allPosts, formatDate, getPost, isPublished, posts, postsForWork, type Post } from "./blog";
 import { getWork } from "./works";
 import { rssFeed } from "../lib/rss";
 
@@ -38,6 +38,22 @@ describe("blog posts", () => {
     for (const p of hidden) {
       expect(getPost(p.slug)).toBeUndefined();
       expect(rssFeed()).not.toContain(`/blog/${p.slug}/`);
+    }
+  });
+
+  it("keeps embargoed posts out until their publishAt time", () => {
+    const base: Post = { slug: "x", title: "x", date: "2026-12-14", summary: "", tags: [], works: [], body: [] };
+    const embargoed = { ...base, publishAt: "2026-12-14T07:30:00+01:00" };
+    expect(isPublished(embargoed, Date.parse("2026-12-14T07:29:00+01:00"))).toBe(false);
+    expect(isPublished(embargoed, Date.parse("2026-12-14T07:30:00+01:00"))).toBe(true);
+    expect(isPublished(base)).toBe(true);
+    expect(isPublished({ ...embargoed, hidden: true }, Date.parse("2027-01-01T00:00:00Z"))).toBe(false);
+  });
+
+  it("have a valid publishAt with a time-zone offset when embargoed", () => {
+    for (const p of allPosts.filter((x) => x.publishAt)) {
+      expect(p.publishAt, p.slug).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?([+-]\d{2}:\d{2}|Z)$/);
+      expect(p.publishAt!.slice(0, 10), p.slug).toBe(p.date);
     }
   });
 
