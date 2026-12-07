@@ -27,7 +27,11 @@ anything is published. This file is the brief that task follows.
 - Research with web search every week; never rely on memory for news.
 - Prefer primary sources: company announcements, papers, regulators, then reputable press. Check each
   story's date is within the last 7 days.
-- Every claim in the newsletter and blog has a source; list the sources at the end.
+- Every claim in the newsletter and blog has a source, cited **in the text** with a numbered superscript
+  right after the claim (after the full stop or comma), like this: "Cyber Monday sales rose 9.5%.¹" The
+  number points to the numbered "Sources" list at the end. Number sources in order of first citation and
+  reuse a number when the same source is cited again; one claim can cite several ("…in force.¹ ³").
+  Every source in the list is cited at least once, and every number in the text is in the list.
 - Separate fact from speculation ("announced", "claims", "expected"). No predictions presented as fact,
   no unverified numbers.
 - Neutral on politics; for regulation, describe what it says and who it affects.
@@ -53,7 +57,9 @@ Issue numbers: #1 is Monday 7 December 2026; add one per week.
 - 3 to 5 stories. For each: a clear headline, **what happened** (2–3 sentences), **why it matters**
   (1–2 sentences), **what it means for your business** (1–2 practical sentences).
 - Open with a 2-sentence intro; close with "One thing to try this week" (a small, practical action),
-  then the sources.
+  then the numbered sources as a numbered list (`1. Title, date`, linked to the URL). In the HTML, write
+  each citation as a plain `<sup>1</sup>` (no link: in-email anchors are unreliable across mail apps
+  and click tracking).
 - Subject: `Weekly Brief #N: <the biggest story in a few words>`; preheader of about 80 characters.
 - Voice: Simon's. Clear, warm, plain English; about 5 minutes to read.
 - Link to the post with the full `www` address and trailing slash:
@@ -65,7 +71,9 @@ Issue numbers: #1 is Monday 7 December 2026; add one per week.
 ### 2. Blog post (pull request)
 - Same content as the newsletter, adapted for the web: a new entry at the **top** of `allPosts` in
   `app/data/blog.ts`, tag `"Weekly Brief"`, `works: []`, date = the Monday it goes out, slug
-  `weekly-brief-<N>-<short-topic>`. Blocks: `p`, `h`, `list` (sources as a final list).
+  `weekly-brief-<N>-<short-topic>`. Blocks: `p`, `h`, `list`. Blocks are plain text, so
+  write the citations as Unicode superscript digits (¹ ² ³ ⁴ ⁵ ⁶ ⁷ ⁸ ⁹ ⁰, e.g. ¹⁰ for 10) with the same
+  numbers as the newsletter, and end with a "Sources" `list` whose items start `1.`, `2.`, …
 - Set the embargo: `publishAt: "<Monday>T07:30:00+01:00"` (use `+02:00` when Paris is on summer time,
   from the last Sunday of March to the last Sunday of October). The post stays out of the site and the
   RSS feed until then, even once merged.
