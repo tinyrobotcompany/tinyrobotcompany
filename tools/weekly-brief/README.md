@@ -56,6 +56,9 @@ Issue numbers: #1 is Monday 7 December 2026; add one per week.
   then the sources.
 - Subject: `Weekly Brief #N: <the biggest story in a few words>`; preheader of about 80 characters.
 - Voice: Simon's. Clear, warm, plain English; about 5 minutes to read.
+- Link to the post with the full `www` address and trailing slash:
+  `https://www.tinyrobotcompany.io/blog/<slug>/`. Never use the bare `tinyrobotcompany.io`: in Issue #1
+  that link landed on the home page instead of the post.
 - Create it as a **draft regular campaign** to group "Weekly Brief", from hello@tinyrobotcompany.io,
   sender name "Tiny Robot Company". Never schedule or send without Simon's "approved".
 
