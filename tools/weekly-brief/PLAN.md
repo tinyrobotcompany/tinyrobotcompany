@@ -51,7 +51,7 @@ five weeks.
   - the "From the bench (this one's ours)" paragraph in the newsletter, linking to
     https://www.tinyrobotcompany.io/blog/switchboard-one-screen-for-coding-agents/;
   - one LinkedIn post (usually Friday's) about it.
-  On "approved", merge PR #26 together with the Brief's PR.
+  Ask Simon whether to publish it, as for every blog post; merge PR #26 only if he says yes.
 
 ## Growth and results
 At Issue #1 the newsletter had 1 subscriber. Every video and carousel ends on "link in bio" (the signup

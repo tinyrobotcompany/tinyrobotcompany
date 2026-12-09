@@ -184,11 +184,19 @@ or when the week's topic is pillar 5. Read the repo by cloning it into the scrat
   MailerLite draft and the full text), the blog PR link(s), the three videos (sent as files) with scripts,
   captions, hashtags and sources, the carousel (slides sent as files) with caption, hashtags and sources,
   and the posting schedule.
-- Remind Simon that his "approved" covers everything: he never presses send in MailerLite or merges a PR.
+- **A blog post is always proposed.** Every week includes at least one blog post for review (the Brief's
+  own post, plus any "From the bench" post), each in its own PR. End the review message with a clear
+  question for each post: "Publish the blog post <title> on Monday 07:30? (yes/no)".
+- Simon decides per post. A blog post is published **only when Simon says so** for that post (e.g.
+  "approved, publish both blog posts" or "approved, no blog"). If his reply is just "approved" and doesn't
+  mention the blog, schedule the newsletter as usual and ask once "Publish the blog post(s) too?" before
+  merging anything. If a post is not published, remove every link to it from the newsletter and the
+  LinkedIn posts before scheduling, and leave its PR open.
+- Simon never presses send in MailerLite or merges a PR himself: his reply is enough.
 - Simon replies with changes in the same session; revise and re-send only what changed.
 - On **"approved"**, straight away and in the same reply:
   1. schedule the MailerLite campaign for Monday 07:30 Europe/Paris;
-  2. for each of the week's blog PRs, check its `publishAt` is that Monday 07:30 Paris and its CI is green, then **merge it** (the
+  2. for each blog PR **Simon said to publish**, check its `publishAt` is that Monday 07:30 Paris and its CI is green, then **merge it** (the
      embargo keeps it off the site until then; the Monday rebuild publishes it);
   3. use `send_later` for Monday at 07:50 Europe/Paris to come back and **check only**: the campaign
      shows as sent and the Monday "Deploy site" run on `main` succeeded. Tell Simon if either failed.
