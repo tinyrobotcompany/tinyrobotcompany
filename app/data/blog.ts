@@ -40,6 +40,55 @@ export const isPublished = (p: Post, now: number = Date.now()) =>
 /** Every post, including hidden ones. The site uses `posts` below. */
 export const allPosts: Post[] = [
   {
+    slug: "switchboard-one-screen-for-coding-agents",
+    title: "Switchboard: one screen for all my coding agents",
+    date: "2026-12-14",
+    publishAt: "2026-12-14T07:30:00+01:00",
+    summary:
+      "I run several Claude Code and Codex sessions at once and kept missing the moment one was waiting for me. Switchboard is the small open-source Mac dashboard I built to fix that: every session on one screen, the ones that need me first.",
+    tags: ["AI agents", "Open source"],
+    works: [],
+    body: [
+      {
+        type: "p",
+        text: "On a normal day I have several coding agents running at once: Claude Code and Codex sessions across different repositories, each in its own terminal window. To know what was going on I had to keep switching windows and scrolling, and I missed the moments that matter most: an agent waiting on a permission prompt, a question for me, or a finished report. Switchboard is the tool I built to fix that.",
+      },
+      { type: "h", text: "What it does" },
+      {
+        type: "list",
+        items: [
+          "Every session on one screen: Claude Code and Codex sessions from the last 24 hours, grouped by Git repository, with the ones that need me first. Working sessions move; sessions waiting for me pulse.",
+          "Agents in the browser: \"New agent\" starts Claude Code or Codex in its own terminal, which I use live in the page. Switching away keeps it running; \"End agent\" ends it.",
+          "Continue any session: a session running elsewhere shows its details, and \"Continue in terminal\" resumes it in a terminal of Switchboard's own.",
+        ],
+      },
+      { type: "h", text: "What it deliberately doesn't do" },
+      {
+        type: "p",
+        text: "Switchboard runs on my own Mac and listens on 127.0.0.1 only: no hosting, no accounts, no remote access. It doesn't replace Claude Code's or Codex's own interfaces, it doesn't edit code or run Git operations, and above all it doesn't automate approvals. I still approve every workflow launch, merge and deployment myself. The dashboard's job is to make sure I see the moment I'm needed, not to decide for me.",
+      },
+      { type: "h", text: "How it's built" },
+      {
+        type: "list",
+        items: [
+          "A .NET 10 backend and a Next.js front end, with tmux holding the terminals, packaged so the install carries its own .NET and web page.",
+          "Every change goes through the same gate: tests with an 80% line-coverage minimum, secret scanning, CodeQL analysis and an automated code review on each pull request.",
+          "Each merge with release notes is tagged and released automatically. Version 0.23.0 shipped on 8 December 2026.",
+        ],
+      },
+      { type: "h", text: "Status, and how to try it" },
+      {
+        type: "p",
+        text: "Switchboard was built for my own way of working, and my acceptance runs are still under way. It is macOS only for now. Next on the list: older sessions on demand and alerts when an agent needs me. It is open source under the Apache 2.0 licence: install it with Homebrew (brew install tinyrobotcompany/tap/switchboard), then run switchboard. The code is at https://github.com/tinyrobotcompany/Switchboard.",
+      },
+      { type: "h", text: "Why this matters beyond my desk" },
+      {
+        type: "p",
+        text: "The more agents a team runs, the more it needs two things: one place to see what each of them is doing, and a clear rule that a human approves what matters. Switchboard is my small, local version of both.",
+      },
+    ],
+  },
+  {
     slug: "weekly-brief-1-eu-ai-act",
     title: "Weekly Brief #1: where the EU AI Act stands now",
     date: "2026-12-07",
