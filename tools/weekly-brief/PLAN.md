@@ -20,6 +20,10 @@ five weeks.
   "Frontier Firm" message (from pilots to results "without losing control"), guardrails and agent
   security ("Securing the agentic insider", Execution Containers, Agent 365), data sovereignty, and Brad
   Smith's 8 Dec 2026 call for AI safety guardrails and a US law in the first half of 2027.
+  On LinkedIn (checked 9 Dec 2026), Microsoft's page was dominated by this AI safety push: Satya Nadella's
+  repost of the five-point call to action (about 10.7K reactions, 760 comments), Brad Smith's post (about
+  1.6K reactions) and Microsoft On the Issues' "AI Safety Can't Wait" white paper. Also present: the
+  Microsoft Security Advent calendar and identity security posts (French regional versions).
 - **Nvidia, physical AI:** the factory comeback "pairs humans with machines", open robot models (GR00T 2
   early access "coming soon", Alpamayo 2 Edge), safety-certified robot compute, agent safety (Model Risk
   Bench, agent safety panel), the Agile ONE SN humanoid due early 2027.

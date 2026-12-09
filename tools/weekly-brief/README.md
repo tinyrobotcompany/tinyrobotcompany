@@ -17,10 +17,10 @@ known dates and anything prepared in advance.
   English by someone who builds with AI every day. No hype, no jargon.
 - **Language:** English.
 - **Inform first, then one invitation:** the news and explanations stay factual and neutral. Each piece
-  ends with **one** call to action that fits the topic, e.g. "Not sure where agents would help in your
-  company? We run short use-case workshops: reply to this email." (newsletter) or "Get in touch:
-  hello@tinyrobotcompany.io" (elsewhere). Rotate between development, training and workshops. Never
-  promise results, prices or delivery dates.
+  ends with **one** call to action that fits the topic, always pointing to **hello@tinyrobotcompany.io**,
+  e.g. "Not sure where agents would help in your company? We run short use-case workshops: write to
+  hello@tinyrobotcompany.io." In the newsletter, make the address a `mailto:` link. Rotate between
+  development, training and workshops. Never promise results, prices or delivery dates.
 
 ## The five pillars
 
