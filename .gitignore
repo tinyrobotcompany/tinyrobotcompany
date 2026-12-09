@@ -56,3 +56,6 @@ docs/pricing-analysis.md
 # Local task worktrees and verification artifacts
 .worktrees/
 .artifacts/
+
+# temporary git worktrees (e.g. the Weekly Brief task works in .worktrees/weekly-brief-<N>)
+/.worktrees/
