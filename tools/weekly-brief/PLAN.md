@@ -41,9 +41,17 @@ five weeks.
   says to skip it.
 
 ## Prepared in advance
-- **Switchboard blog post**, PR #26 (branch `bench/switchboard-intro`, embargoed to Mon 14 Dec 07:30) and
-  its storyboard `storyboards/bench-switchboard-intro.json`. Use it in the first pillar 5 or pillar 1 week
-  (re-date the embargo if needed), after re-reading the Switchboard repo.
+- **Issue #2 (Mon 14 Dec 2026) must include Switchboard** in "From the bench", whatever the week's main
+  topic, so Simon reviews it with that week's Brief:
+  - the blog post in PR #26 (branch `bench/switchboard-intro`, embargoed to Mon 14 Dec 07:30): re-read the
+    Switchboard repo, update the version and status if they changed, push any fix to that same branch, and
+    list PR #26 in the review message next to the Brief's own PR;
+  - the animated Pico Pie video from `storyboards/bench-switchboard-intro.json`, as one of the week's three
+    videos (re-render it if the text changes), with its script, caption, hashtags and source;
+  - the "From the bench (this one's ours)" paragraph in the newsletter, linking to
+    https://www.tinyrobotcompany.io/blog/switchboard-one-screen-for-coding-agents/;
+  - one LinkedIn post (usually Friday's) about it.
+  On "approved", merge PR #26 together with the Brief's PR.
 
 ## Growth and results
 At Issue #1 the newsletter had 1 subscriber. Every video and carousel ends on "link in bio" (the signup
