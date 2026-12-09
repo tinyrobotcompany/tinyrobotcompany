@@ -11,8 +11,9 @@ anything is published. This file is the brief that task follows.
 - **Promise:** the week's AI and robotics developments that actually matter, explained in plain English,
   and what they mean for a business. No hype, no jargon.
 - **Language:** English.
-- **Brand:** purely informational, branded Tiny Robot Company. Don't sell services or products in the
-  content (a closing line pointing to the newsletter or the website is fine).
+- **Brand:** the news is purely informational, branded Tiny Robot Company. Our own products appear only
+  in the labelled **"From the bench"** slot (see below), never inside the news stories or as a reason to
+  pick a story. A closing line pointing to the newsletter or the website is fine anywhere.
 
 ## Every piece mixes three things
 
@@ -47,6 +48,7 @@ anything is published. This file is the brief that task follows.
 | Mon 18:30 | Video 1 + Instagram carousel | TikTok, Instagram Reels, YouTube Shorts (Simon schedules) |
 | Wed 16:00 | Formal post | LinkedIn company page (Simon schedules) |
 | Wed 18:30 | Video 2 | TikTok, Instagram, YouTube Shorts (Simon schedules) |
+| Thu 18:30 | "From the bench" video, when the issue has one | TikTok, Instagram, YouTube Shorts (Simon schedules) |
 | Sun 18:30 | Video 3 | TikTok, Instagram, YouTube Shorts (Simon schedules) |
 
 Issue numbers: #1 is Monday 7 December 2026; add one per week.
@@ -105,6 +107,22 @@ Issue numbers: #1 is Monday 7 December 2026; add one per week.
 - Posted by the company, not by Pico Pie. Formal, measured, business-focused, **no emojis**, no hype.
 - 120–200 words: the 2–3 developments most relevant to business leaders, their implications, and a link
   to the full brief on the blog.
+
+### 6. "From the bench": our own products
+Our products (for now [Switchboard](https://github.com/tinyrobotcompany/Switchboard) and the
+[plugins marketplace](https://github.com/tinyrobotcompany/plugins)) get a clearly labelled slot. Which
+product goes in which issue is in [`PLAN.md`](PLAN.md); not every issue has one.
+- **Facts only from the product's own repository** (README, docs, release tags and notes), read fresh that
+  week. No performance claims, no comparisons with competitors, no "best", and state the real status
+  (e.g. "macOS only", "in acceptance testing"). Never promote something people can't install yet.
+- **Newsletter:** one short paragraph after the news and before "One thing to try", headed
+  "From the bench (this one's ours)", linking to the blog post.
+- **Blog:** a standalone post per product (not inside the Weekly Brief post), in the voice of the existing
+  build notes in `app/data/blog.ts`, tags including the product area, embargoed with the same `publishAt` as
+  that week's Brief, in its own PR (branch `bench/<product>-<topic>`).
+- **Video:** one extra Pico Pie video per product feature, header "FROM THE BENCH", same checks as the
+  others, scheduled for Thursday 18:30 that week. Script, caption, hashtags and the repo link as its source.
+- **LinkedIn:** at most one closing sentence naming the product and linking to its blog post.
 
 ## Review and approval
 
