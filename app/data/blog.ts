@@ -45,7 +45,7 @@ export const allPosts: Post[] = [
     date: "2026-12-14",
     publishAt: "2026-12-14T07:30:00+01:00",
     summary:
-      "I run several Claude Code and Codex sessions at once and kept missing the moment one was waiting for me. Switchboard is the small open-source Mac dashboard I built to fix that: every session on one screen, the ones that need me first.",
+      "I run several Claude Code and Codex sessions at once and kept missing the moment one was waiting for me. Switchboard is the small open-source dashboard I built to fix that: every session on one screen, the ones that need me first.",
     tags: ["AI agents", "Open source"],
     works: [],
     body: [
@@ -65,7 +65,7 @@ export const allPosts: Post[] = [
       { type: "h", text: "What it deliberately doesn't do" },
       {
         type: "p",
-        text: "Switchboard runs on my own Mac and listens on 127.0.0.1 only: no hosting, no accounts, no remote access. It doesn't replace Claude Code's or Codex's own interfaces, it doesn't edit code or run Git operations, and above all it doesn't automate approvals. I still approve every workflow launch, merge and deployment myself. The dashboard's job is to make sure I see the moment I'm needed, not to decide for me.",
+        text: "Switchboard runs on my own machine and listens on 127.0.0.1 only: no hosting, no accounts, no remote access. It doesn't replace Claude Code's or Codex's own interfaces, it doesn't edit code or run Git operations, and above all it doesn't automate approvals. I still approve every workflow launch, merge and deployment myself. The dashboard's job is to make sure I see the moment I'm needed, not to decide for me.",
       },
       { type: "h", text: "How it's built" },
       {
@@ -73,13 +73,13 @@ export const allPosts: Post[] = [
         items: [
           "A .NET 10 backend and a Next.js front end, with tmux holding the terminals, packaged so the install carries its own .NET and web page.",
           "Every change goes through the same gate: tests with an 80% line-coverage minimum, secret scanning, CodeQL analysis and an automated code review on each pull request.",
-          "Each merge with release notes is tagged and released automatically. Version 0.23.0 shipped on 8 December 2026.",
+          "Each merge with release notes is tagged and released automatically. Version 0.33.0 shipped on 11 December 2026.",
         ],
       },
       { type: "h", text: "Status, and how to try it" },
       {
         type: "p",
-        text: "Switchboard was built for my own way of working, and my acceptance runs are still under way. It is macOS only for now. Next on the list: older sessions on demand and alerts when an agent needs me. It is open source under the Apache 2.0 licence: install it with Homebrew (brew install tinyrobotcompany/tap/switchboard), then run switchboard. The code is at https://github.com/tinyrobotcompany/Switchboard.",
+        text: "Switchboard was built for my own way of working, and my acceptance runs are still under way. It was built for the Mac, and since version 0.33.0 it also installs on Linux with Homebrew. Next on the list: older sessions on demand and alerts when an agent needs me. It is open source under the Apache 2.0 licence: install it with Homebrew (brew install tinyrobotcompany/tap/switchboard), then run switchboard. The code is at https://github.com/tinyrobotcompany/Switchboard.",
       },
       { type: "h", text: "Why this matters beyond my desk" },
       {
