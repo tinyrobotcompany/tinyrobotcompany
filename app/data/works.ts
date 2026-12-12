@@ -6,7 +6,7 @@
 ------------------------------------------------------------------ */
 
 export type Pillar = "GenAI" | "Electronics" | "Robotics";
-export type Stage = "Prototype" | "In development" | "TestFlight beta";
+export type Stage = "Prototype" | "In development" | "TestFlight beta" | "Released";
 
 export type Work = {
   slug: string;
@@ -32,6 +32,8 @@ export type Work = {
   fallbackVersion: string;
   /** Apps in private beta get a "Join the beta" button; the rest get a waitlist. */
   beta?: boolean;
+  /** Released tools: a direct "get it" link replaces the waitlist, and they stay off the sign-up form. */
+  get?: { label: string; href: string; command?: string };
   /** Hidden from the site (no card, no page, no sign-up) until it's ready to show. */
   hidden?: boolean;
   /** Plain status line: what works today, what's next, how to get one. */
@@ -48,8 +50,12 @@ export type Work = {
         height: number;
         /** Shown under the image, e.g. to say it's a render rather than a photo. */
         caption?: string;
-        /** Further screens of the same size, shown side by side with the first. */
+        /** Further screens of the same size, shown side by side with the first (below it with a browser frame). */
         more?: { src: string; alt: string }[];
+        /** Draw each screen in a browser window; the first then runs full width, the rest side by side below. */
+        frame?: "browser";
+        /** Address shown in the browser frame's bar. */
+        address?: string;
       }
     | { kind: "family"; characters: { src: string; name: string }[] };
 };
@@ -280,6 +286,78 @@ export const allWorks: Work[] = [
         },
       ],
       caption: "Screens from the working prototype. Two of the ten clock styles; stop names blurred.",
+    },
+  },
+  {
+    slug: "switchboard",
+    no: "TRC / 06",
+    name: { lead: "Switchboard" },
+    year: 2026,
+    pillars: ["GenAI"],
+    stage: "Released",
+    tagline: "One screen for all your AI coding agents, with the ones waiting for you first.",
+    summary:
+      "A local dashboard for running several Claude Code and Codex agents at once: every session on one screen, the ones that need you first, each terminal live in the browser.",
+    intro: [
+      "When several coding agents run at once, the moment that matters is easy to miss: an agent waiting on a permission prompt, a question for you, a finished piece of work. Switchboard puts every Claude Code and Codex session from the last day on one screen, grouped by Git repository, and lifts the ones that need you to the top. Working sessions move; sessions waiting for you pulse.",
+      "\"New agent\" starts Claude Code or Codex in a terminal of Switchboard's own, which you use live in the page; switching away keeps it running. A session running elsewhere shows its details, and \"Continue in terminal\" resumes it here. It runs on your own Mac or Linux machine and listens on 127.0.0.1 only. It never approves anything for you: approvals stay with the person, in the real terminal.",
+    ],
+    highlights: [
+      {
+        title: "Who needs you, at a glance",
+        body: "Sessions are sorted by what they need from you: a question or an approval first, then those whose turn ended, then those still working.",
+      },
+      {
+        title: "Real terminals in the browser",
+        body: "Each agent runs in its own tmux terminal, shown live in the page. Close the tab or restart the dashboard and the agents keep running.",
+      },
+      {
+        title: "Local only, no accounts",
+        body: "No hosting and no remote access. The only request out is a daily check for a new release, which carries the version number and nothing else.",
+      },
+      {
+        title: "Shipped like production software",
+        body: "Tests with an 80% coverage floor, secret scanning, CodeQL and an automated review on every pull request; each merge becomes a release on Homebrew and a signed apt repository.",
+      },
+    ],
+    flow: [
+      { label: "Agents", sub: "Claude · Codex" },
+      { label: ".NET 10", sub: "Local server" },
+      { label: "Dashboard", sub: "Browser" },
+    ],
+    stack: [".NET 10", "Next.js", "TypeScript", "tmux"],
+    repo: { owner: "tinyrobotcompany", name: "Switchboard" },
+    fallbackVersion: "v0.41.1",
+    get: {
+      label: "Install it",
+      href: "https://github.com/tinyrobotcompany/Switchboard#install-macos",
+      command: "brew install tinyrobotcompany/tap/switchboard",
+    },
+    status: {
+      today: "Every Claude Code and Codex session on one screen, with agents started and driven in the browser",
+      next: "Acceptance runs on my own daily agent work",
+      availability: "Free and open source (Apache 2.0), for macOS and Linux",
+    },
+    visual: {
+      kind: "screen",
+      frame: "browser",
+      address: "127.0.0.1:4820",
+      src: "/works/switchboard-overview.webp",
+      alt: "Switchboard's overview: two sessions under Needs you (a permission request in Voxa and a question in Tempo), then each project's sessions, with a sidebar sorting the agents into Needs you, Your turn, Working and Idle.",
+      width: 2880,
+      height: 1800,
+      more: [
+        {
+          src: "/works/switchboard-terminal.webp",
+          alt: "A Claude Code agent's terminal open in Switchboard, waiting for approval to run the test suite.",
+        },
+        {
+          src: "/works/switchboard-details.webp",
+          alt: "The details of a finished Codex session: state, model, tokens, last activity and the recent conversation.",
+        },
+      ],
+      caption:
+        "Screens from the real Switchboard interface, run against demo sessions: the projects are the studio's own, the tasks are invented.",
     },
   },
   {

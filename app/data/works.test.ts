@@ -52,6 +52,22 @@ describe("works data", () => {
     for (const w of works) expect(Boolean(w.beta)).toBe(w.stage === "TestFlight beta");
   });
 
+  it("links straight to released tools instead of a waitlist", () => {
+    for (const w of works) expect(Boolean(w.get), w.slug).toBe(w.stage === "Released");
+    for (const w of works.filter((x) => x.get)) expect(w.get!.href, w.slug).toMatch(/^https:\/\//);
+  });
+
+  it("shows Switchboard as a released tool with screenshots", () => {
+    const sb = getWork("switchboard");
+    expect(sb?.stage).toBe("Released");
+    expect(sb?.get?.href).toBe("https://github.com/tinyrobotcompany/Switchboard#install-macos");
+    expect(sb?.visual?.kind).toBe("screen");
+    if (sb?.visual?.kind === "screen") {
+      expect(sb.visual.frame).toBe("browser");
+      expect(sb.visual.more?.length).toBeGreaterThanOrEqual(2);
+    }
+  });
+
   it("looks works up by slug", () => {
     expect(getWork("voxa")?.name.lead).toBe("Voxa");
     expect(getWork("does-not-exist")).toBeUndefined();

@@ -3,6 +3,15 @@
 What changed on [tinyrobotcompany.io](https://tinyrobotcompany.io), newest first.
 Each version is also a [GitHub release](https://github.com/tinyrobotcompany/tinyrobotcompany/releases).
 
+## v1.7.0 · 2026-12-12
+
+Switchboard joins the bench.
+
+- **Switchboard:** a new work page at `/works/switchboard/` for the open-source dashboard that runs several AI coding agents at once, with the install command, an "Install it" button and screenshots of the real interface in browser frames (run against demo sessions)
+- **Home page:** a full-width Switchboard card in the bench, with its overview screen, and a bench introduction that mentions it
+- **Released works:** a work that is already out gets a direct install link instead of a waitlist, and stays off the waitlist form
+- **Blog:** the Switchboard post is linked from its work page once it is published
+
 ## v1.6.0 · 2026-11-27
 
 Weekly Brief: Instagram carousels as finished images. Nothing changes on the site.

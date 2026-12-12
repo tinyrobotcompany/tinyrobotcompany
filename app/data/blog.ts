@@ -141,7 +141,7 @@ export const allPosts: Post[] = [
     summary:
       "I run several Claude Code and Codex sessions at once and kept missing the moment one was waiting for me. Switchboard is the small open-source dashboard I built to fix that: every session on one screen, the ones that need me first.",
     tags: ["AI agents", "Open source"],
-    works: [],
+    works: ["switchboard"],
     body: [
       {
         type: "p",

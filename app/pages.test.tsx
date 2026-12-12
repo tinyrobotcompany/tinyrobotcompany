@@ -64,7 +64,8 @@ describe("join page", () => {
   const html = renderToStaticMarkup(<Join />);
 
   it("lists every product, with consent and a privacy link", () => {
-    for (const w of works) expect(html).toContain(`value="${w.slug}"`);
+    for (const w of works.filter((x) => !x.get)) expect(html).toContain(`value="${w.slug}"`);
+    expect(html).not.toContain('value="switchboard"');
     expect(html).toContain('name="consent"');
     expect(html).toContain('href="/privacy/"');
   });

@@ -18,10 +18,15 @@ const valid: SignupValues = { ...emptySignup, products: ["voxa", "tempo"], email
 
 describe("sign-up products", () => {
   it("offers every app as a beta and every device as a waitlist", () => {
-    expect(products.length).toBe(works.length);
-    for (const w of works) {
+    const waiting = works.filter((w) => !w.get);
+    expect(products.length).toBe(waiting.length);
+    for (const w of waiting) {
       expect(products.find((p) => p.slug === w.slug)?.list).toBe(w.beta ? "beta" : "waitlist");
     }
+  });
+
+  it("leaves released tools off the form: there is nothing to wait for", () => {
+    expect(products.some((p) => p.slug === "switchboard")).toBe(false);
   });
 
   it("pre-selects products from ?for=, ignoring unknown slugs", () => {
