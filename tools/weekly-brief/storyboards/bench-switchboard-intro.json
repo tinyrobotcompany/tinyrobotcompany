@@ -39,14 +39,14 @@
    "text": "Three AI agents.\nOne screen.",
    "style": "headline",
    "y": 290,
-   "in": 0.5,
+   "in": 0,
    "out": 4
   },
   {
    "text": "Something we built: Switchboard.",
    "style": "sub",
    "y": 590,
-   "in": 1.6,
+   "in": 0.8,
    "out": 4
   },
   {
@@ -127,14 +127,14 @@
    "out": 32.5
   },
   {
-   "text": "It runs only on your Mac.\nYou still approve what matters.",
+   "text": "It runs only on your computer.\nYou still approve what matters.",
    "style": "body",
    "y": 1140,
    "in": 25.4,
    "out": 32.5
   },
   {
-   "text": "Open source, macOS only for now.",
+   "text": "Open source. Mac, and now Linux.",
    "style": "tip",
    "y": 1340,
    "in": 28.5,
