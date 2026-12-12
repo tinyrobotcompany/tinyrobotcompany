@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import styles from "./page.module.css";
 import { Mascot } from "./components/Mascot";
@@ -42,6 +43,38 @@ function WorkCard({ work, version, className }: { work: Work; version: string; c
         <span>{work.stack.slice(0, 3).join(" · ")}</span>
         <span className={styles.cardArrow}><Arrow /></span>
       </div>
+    </Link>
+  );
+}
+
+/** A released tool, full width, with its screen bleeding off the card's edge. */
+function ShowcaseCard({ work, version }: { work: Work; version: string }) {
+  const shot = work.visual?.kind === "screen" ? work.visual : null;
+  return (
+    <Link className={`${styles.card} ${styles.cardFull} ${styles.cardShowcase}`} href={`/works/${work.slug}`}
+      aria-label={`${fullName(work)}: ${work.tagline}`}>
+      <div className={styles.showcaseText}>
+        <div className={styles.cardLabel}>
+          <span>{work.no} · <em>{work.year}</em></span>
+          <span>{work.stage} · {version}</span>
+        </div>
+        <WorkTitle work={work} />
+        <p className={styles.cardDesc}>{work.summary}</p>
+        {work.get?.routes[0].command && <code className={styles.showcaseCommand}>$ {work.get.routes[0].command}</code>}
+        <p className={styles.cardStatusLine}>{work.status.availability}</p>
+        <div className={styles.cardFoot}>
+          <span>{work.stack.join(" · ")}</span>
+          <span className={styles.cardArrow}><Arrow /></span>
+        </div>
+      </div>
+      {shot && (
+        <div className={styles.showcaseShot} aria-hidden="true">
+          <div className={styles.showcaseWindow}>
+            <div className={styles.showcaseBar}><i /><i /><i /></div>
+            <Image src={shot.src} alt="" width={shot.width} height={shot.height} unoptimized />
+          </div>
+        </div>
+      )}
     </Link>
   );
 }
@@ -320,8 +353,9 @@ export default async function Home() {
 
           <p className={styles.benchLede}>
             The apps and devices I build for myself, with the same tools and discipline I bring to client work:
-            realtime voice, local-first apps, edge AI on small chips. The apps are heading for the App Store; the
-            devices are working prototypes, and the code is public.
+            realtime voice, local-first apps, edge AI on small chips, and a dashboard for running AI coding agents. The
+            apps are heading for the App Store, the devices are working prototypes, Switchboard is out now, and the
+            code is public.
           </p>
 
           <div className={styles.bento}>
@@ -375,6 +409,8 @@ export default async function Home() {
             <WorkCard work={w("tempo")} version={versions.tempo} className={styles.cardHalf} />
             <WorkCard work={w("waveform-one")} version={versions["waveform-one"]} className={styles.cardHalf} />
 
+            <ShowcaseCard work={w("switchboard")} version={versions.switchboard} />
+
             {/* AI Function, Standing Start — field work, links to the track record */}
             <a className={`${styles.card} ${styles.cardFull}`} href="#record">
               <div className={styles.cardLabel}>
@@ -399,7 +435,8 @@ export default async function Home() {
               <div className={styles.joinTitle}>Want one?</div>
               <p className={styles.joinText}>
                 The apps are in iPhone beta, coming soon to the App Store, with Android in development. The devices
-                are prototypes. Join a beta, or get on the waitlist to hear first when one is ready.
+                are prototypes. Join a beta, or get on the waitlist to hear first when one is ready.{" "}
+                <Link href="/works/switchboard/">Switchboard</Link> is out now, free for macOS and Linux.
               </p>
             </div>
             <Link className={`${styles.btn} ${styles.btnPrimary}`} href="/join/">

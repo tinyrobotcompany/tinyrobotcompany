@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { SiteFooter, SiteHeader } from "./components/SiteChrome";
+import { Ticker } from "./components/Ticker";
 import LegalNotice from "./legal/page";
 import Privacy from "./privacy/page";
 import Join from "./join/page";
@@ -28,6 +29,16 @@ describe("site chrome", () => {
     const order = ["/#services", "/#record", "/#works", "/#signal"].map((h) => header.indexOf(`href="${h}"`));
     expect(order.every((i) => i >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
+  });
+});
+
+describe("status ticker", () => {
+  const html = renderToStaticMarkup(<Ticker />);
+
+  it("lists every work by stage, Switchboard as out now", () => {
+    expect(html).toContain("Voxa · Déjà Groove");
+    expect(html).toContain("Tempo · Waveform One");
+    expect(html).toMatch(/Out now: <em>Switchboard<\/em>/);
   });
 });
 
@@ -64,7 +75,8 @@ describe("join page", () => {
   const html = renderToStaticMarkup(<Join />);
 
   it("lists every product, with consent and a privacy link", () => {
-    for (const w of works) expect(html).toContain(`value="${w.slug}"`);
+    for (const w of works.filter((x) => !x.get)) expect(html).toContain(`value="${w.slug}"`);
+    expect(html).not.toContain('value="switchboard"');
     expect(html).toContain('name="consent"');
     expect(html).toContain('href="/privacy/"');
   });

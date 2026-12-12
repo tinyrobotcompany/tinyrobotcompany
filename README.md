@@ -27,7 +27,7 @@ Live at **[www.tinyrobotcompany.io](https://www.tinyrobotcompany.io)**.
 | Route | What it is |
 | --- | --- |
 | `/` | Home: services and prices, track record, the bench (projects), about, contact |
-| `/works/<slug>/` | One page per project: Voxa, Déjà Groove, Tempo, Waveform One |
+| `/works/<slug>/` | One page per project: Voxa, Déjà Groove, Tempo, Switchboard, Waveform One |
 | `/blog/` | Build notes (the blog), with an RSS feed at `/blog/feed.xml`. Old `/log/` addresses redirect here (301) |
 | `/blog/<slug>/` | One page per post |
 | `/join/` | One sign-up form for the app betas and the device waitlists (`?for=<slug>` preselects a product) |

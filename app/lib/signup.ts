@@ -43,7 +43,7 @@ export const emptySignup: SignupValues = {
 };
 
 export function signupProducts(works: Work[]): SignupProduct[] {
-  return works.map((w) => ({
+  return works.filter((w) => !w.get).map((w) => ({
     slug: w.slug,
     name: fullName(w),
     list: w.beta ? "beta" : "waitlist",

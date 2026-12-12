@@ -201,6 +201,58 @@
 .cardHalf  { grid-column: span 3; grid-row: span 1; }
 .cardFull  { grid-column: 1 / -1; }
 
+/* Showcase: a released tool, text on the left, its screen bleeding off the bottom-right edge. */
+.cardShowcase {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  padding: 2rem 0 0 2rem;
+  overflow: hidden;
+  min-height: 360px;
+}
+.showcaseText { display: flex; flex-direction: column; gap: 0.9rem; padding-bottom: 2rem; min-width: 0; }
+.cardShowcase .cardTitle { font-size: clamp(1.75rem, 2.4vw, 2.3rem); }
+.cardShowcase .cardDesc { font-size: 1rem; }
+.showcaseCommand {
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--fg-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.showcaseShot { position: relative; min-height: 300px; }
+.showcaseWindow {
+  position: absolute;
+  top: 0.5rem;
+  left: 0;
+  width: 130%;
+  border: 1px solid var(--line-2);
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 10px 0 0 0;
+  overflow: hidden;
+  background: var(--bg);
+  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.85);
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.cardShowcase:hover .showcaseWindow { transform: translate(-6px, -6px); }
+.showcaseBar { display: flex; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+.showcaseBar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line-2); }
+.showcaseWindow img { display: block; width: 100%; height: auto; }
+@media (prefers-reduced-motion: reduce) { .showcaseWindow { transition: none; } }
+@media (max-width: 860px) {
+  .cardShowcase { grid-template-columns: 1fr; padding: 1.5rem 0 0 1.5rem; }
+  .showcaseText { padding: 0 1.5rem 0 0; }
+  .showcaseShot { min-height: 220px; }
+}
+
 .cardStatus { background: radial-gradient(circle at 100% 0%, rgba(74,222,128,0.06), transparent 55%), var(--surface); }
 .statusGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 1rem; font-family: var(--font-mono); font-size: 11.5px; }
 .statusGrid dt { color: var(--mute); text-transform: uppercase; letter-spacing: 0.12em; font-size: 10px; }
@@ -433,6 +485,8 @@
 }
 .joinTitle { font-size: 1.25rem; font-weight: 500; color: var(--fg); margin-bottom: 0.25rem; }
 .joinText { margin: 0; color: var(--mute); max-width: 62ch; line-height: 1.5; }
+.joinText a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.joinText a:hover { text-decoration-color: var(--fg); }
 
 /* --- Sector examples (illustrative) --- */
 .sectorsHead { margin: clamp(2rem, 4vw, 3rem) 0 1rem; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; }

@@ -60,6 +60,96 @@
 .screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.5rem, 1.5vw, 1rem); }
 @media (max-width: 700px) { .screens { grid-template-columns: 1fr; } }
 
+/* Screens drawn in a browser window (Switchboard). */
+.framedSet { display: flex; flex-direction: column; gap: clamp(0.5rem, 1.5vw, 1rem); }
+.browser {
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+}
+.browserBar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 30px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+}
+.browserDots { display: flex; gap: 6px; }
+.browserDots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-2); }
+.browserAddress {
+  flex: 0 1 260px;
+  margin: 0 auto;
+  transform: translateX(-24px);
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--mute);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.framedScreen { display: block; width: 100%; height: auto; }
+.screens .browserAddress { display: none; }
+
+/* Install routes, under the tagline. */
+.installs {
+  list-style: none;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 10px;
+  max-width: 880px;
+}
+.install {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  min-width: 0;
+}
+.installHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.installHead span:first-child { color: var(--fg); }
+.installHead a { color: var(--fg-2); text-decoration: none; display: inline-flex; gap: 0.35rem; align-items: center; white-space: nowrap; }
+.installHead a:hover { color: var(--fg); }
+.installNote { margin: 0; font-size: 0.85rem; line-height: 1.5; color: var(--mute); }
+.command {
+  display: flex;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--fg);
+  background: var(--bg);
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.command span { color: var(--mute); user-select: none; }
+@media (max-width: 600px) { .command { white-space: normal; overflow-wrap: anywhere; font-size: 12px; } }
+
 /* --- About --- */
 .about {
   display: grid;

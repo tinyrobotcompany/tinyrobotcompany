@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { allWorks, fullName, getWork, repoUrl, works } from "./works";
+import { allWorks, fullName, getWork, namesAt, repoUrl, works } from "./works";
 
 const publicFile = (src: string) => join(process.cwd(), "public", src);
 
@@ -50,6 +50,36 @@ describe("works data", () => {
 
   it("only offers beta access for TestFlight apps", () => {
     for (const w of works) expect(Boolean(w.beta)).toBe(w.stage === "TestFlight beta");
+  });
+
+  it("links straight to released tools instead of a waitlist", () => {
+    for (const w of works) expect(Boolean(w.get), w.slug).toBe(w.stage === "Released");
+    for (const w of works.filter((x) => x.get)) expect(w.get!.href, w.slug).toMatch(/^https:\/\//);
+  });
+
+  it("shows Switchboard as a released tool with screenshots", () => {
+    const sb = getWork("switchboard");
+    expect(sb?.stage).toBe("Released");
+    expect(sb?.get?.href).toBe("https://github.com/tinyrobotcompany/Switchboard#install-macos");
+    expect(sb?.visual?.kind).toBe("screen");
+    if (sb?.visual?.kind === "screen") {
+      expect(sb.visual.frame).toBe("browser");
+      expect(sb.visual.more?.length).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it("offers every Switchboard install route: Homebrew on macOS and Linux, and the signed apt repository", () => {
+    const routes = getWork("switchboard")?.get?.routes ?? [];
+    expect(routes.map((r) => r.platform)).toEqual(["macOS and Linux", "Ubuntu 24.04+ and Debian 13+"]);
+    expect(routes[0].command).toBe("brew install tinyrobotcompany/tap/switchboard");
+    expect(routes[1].href).toBe("https://github.com/tinyrobotcompany/Switchboard#install-linux");
+    expect(getWork("switchboard")?.status.availability).toMatch(/Linux/);
+  });
+
+  it("names the works at each stage, for the status ticker", () => {
+    expect(namesAt("TestFlight beta")).toBe("Voxa · Déjà Groove");
+    expect(namesAt("Prototype")).toBe("Tempo · Waveform One");
+    expect(namesAt("Released")).toBe("Switchboard");
   });
 
   it("looks works up by slug", () => {

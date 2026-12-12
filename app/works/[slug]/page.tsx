@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import base from "../../page.module.css";
@@ -29,9 +30,37 @@ export async function generateMetadata({ params }: PageProps<"/works/[slug]">): 
 
 type ScreenVisual = Extract<NonNullable<Work["visual"]>, { kind: "screen" }>;
 
-/** One screen, or several of the same size side by side. */
+/** A screen inside a browser window: three dots and the address bar. */
+function BrowserFrame({ address, children }: { address?: string; children: ReactNode }) {
+  return (
+    <div className={styles.browser}>
+      <div className={styles.browserBar} aria-hidden="true">
+        <span className={styles.browserDots}><i /><i /><i /></span>
+        {address && <span className={styles.browserAddress}>{address}</span>}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+/** One screen, or several of the same size side by side; framed screens put the first one full width. */
 function ScreenSet({ visual }: { visual: ScreenVisual }) {
   const images = [{ src: visual.src, alt: visual.alt }, ...(visual.more ?? [])];
+  if (visual.frame === "browser") {
+    const [first, ...rest] = images;
+    const framed = (img: { src: string; alt: string }, priority: boolean) => (
+      <BrowserFrame key={img.src} address={visual.address}>
+        <Image className={styles.framedScreen} src={img.src} alt={img.alt}
+          width={visual.width} height={visual.height} unoptimized priority={priority} />
+      </BrowserFrame>
+    );
+    return (
+      <div className={styles.framedSet}>
+        {framed(first, true)}
+        {rest.length > 0 && <div className={styles.screens}>{rest.map((img) => framed(img, false))}</div>}
+      </div>
+    );
+  }
   return (
     <div className={images.length > 1 ? styles.screens : undefined}>
       {images.map((img, i) => (
@@ -87,14 +116,39 @@ export default async function WorkPage({ params }: PageProps<"/works/[slug]">) {
 
           <p className={styles.lede}>{work.tagline}</p>
 
+          {work.get && (
+            <ul className={styles.installs} aria-label="Ways to install">
+              {work.get.routes.map((r) => (
+                <li key={r.platform} className={styles.install}>
+                  <div className={styles.installHead}>
+                    <span>{r.platform}</span>
+                    {r.href ? (
+                      <a href={r.href} target="_blank" rel="noopener noreferrer">{r.via} <Arrow /></a>
+                    ) : (
+                      <span>{r.via}</span>
+                    )}
+                  </div>
+                  {r.command && <code className={styles.command}><span aria-hidden="true">$</span> {r.command}</code>}
+                  {r.note && <p className={styles.installNote}>{r.note}</p>}
+                </li>
+              ))}
+            </ul>
+          )}
+
           <div className={base.heroActions}>
-            <Link className={`${base.btn} ${base.btnPrimary}`} href={`/join/?for=${work.slug}`}>
-              {work.beta ? "Join the beta" : "Join the waitlist"} <RightArrow />
-            </Link>
+            {work.get ? (
+              <a className={`${base.btn} ${base.btnPrimary}`} href={work.get.href} target="_blank" rel="noopener noreferrer">
+                {work.get.label} <Arrow />
+              </a>
+            ) : (
+              <Link className={`${base.btn} ${base.btnPrimary}`} href={`/join/?for=${work.slug}`}>
+                {work.beta ? "Join the beta" : "Join the waitlist"} <RightArrow />
+              </Link>
+            )}
             <a className={`${base.btn} ${base.btnGhost}`} href={repoUrl(work)} target="_blank" rel="noopener noreferrer">
               View the code <Arrow />
             </a>
-            {!work.beta && (
+            {!work.beta && !work.get && (
               <Link className={`${base.btn} ${base.btnGhost}`} href="/#services">
                 Commission something similar
               </Link>
@@ -134,7 +188,7 @@ export default async function WorkPage({ params }: PageProps<"/works/[slug]">) {
             <dl className={base.statementMeta}>
               <dt>Works today</dt> <dd>{work.status.today}</dd>
               <dt>Next</dt>        <dd>{work.status.next}</dd>
-              <dt>Get one</dt>     <dd>{work.status.availability}</dd>
+              <dt>{work.get ? "Get it" : "Get one"}</dt>     <dd>{work.status.availability}</dd>
               <dt>Release</dt>     <dd>{version}</dd>
               <dt>Pillar</dt>  <dd>{work.pillars.join(" · ")}</dd>
               <dt>Stack</dt>   <dd>{work.stack.join(" · ")}</dd>
