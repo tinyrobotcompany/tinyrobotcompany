@@ -1,0 +1,165 @@
+{
+ "duration": 41,
+ "footer_at": 37,
+ "wink_at": 35.2,
+ "header_right": "FROM THE BENCH",
+ "scenes": [
+  {
+   "start": 0,
+   "robot": "center",
+   "face": "happy",
+   "wave": true
+  },
+  {
+   "start": 4,
+   "robot": "top",
+   "face": "focus",
+   "nod": true
+  },
+  {
+   "start": 13,
+   "robot": "top",
+   "face": "focus",
+   "nod": true
+  },
+  {
+   "start": 23,
+   "robot": "top",
+   "face": "focus",
+   "nod": true
+  },
+  {
+   "start": 32.5,
+   "robot": "center",
+   "face": "happy"
+  }
+ ],
+ "texts": [
+  {
+   "text": "Three AI agents.\nOne screen.",
+   "style": "headline",
+   "y": 290,
+   "in": 0,
+   "out": 4
+  },
+  {
+   "text": "Something we built: Switchboard.",
+   "style": "sub",
+   "y": 590,
+   "in": 0.8,
+   "out": 4
+  },
+  {
+   "text": "THE PROBLEM",
+   "style": "label",
+   "y": 790,
+   "in": 4.4,
+   "out": 13
+  },
+  {
+   "text": "Tab juggling",
+   "style": "term",
+   "y": 850,
+   "in": 4.7,
+   "out": 13
+  },
+  {
+   "text": "Where's my agent?",
+   "style": "termsub",
+   "y": 1040,
+   "in": 5.3,
+   "out": 13
+  },
+  {
+   "text": "Several coding agents, each in\nits own terminal window.\nEasy to miss the one that's waiting.",
+   "style": "body",
+   "y": 1140,
+   "in": 6.4,
+   "out": 13
+  },
+  {
+   "text": "WHAT IT DOES",
+   "style": "label",
+   "y": 790,
+   "in": 13.4,
+   "out": 23
+  },
+  {
+   "text": "Switchboard",
+   "style": "term",
+   "y": 850,
+   "in": 13.7,
+   "out": 23
+  },
+  {
+   "text": "One screen, every agent",
+   "style": "termsub",
+   "y": 1040,
+   "in": 14.3,
+   "out": 23
+  },
+  {
+   "text": "Claude Code and Codex sessions,\ngrouped by project.\nThe ones that need you come first.",
+   "style": "body",
+   "y": 1140,
+   "in": 15.4,
+   "out": 23
+  },
+  {
+   "text": "THE RULE",
+   "style": "label",
+   "y": 790,
+   "in": 23.4,
+   "out": 32.5
+  },
+  {
+   "text": "You decide",
+   "style": "term",
+   "y": 850,
+   "in": 23.7,
+   "out": 32.5
+  },
+  {
+   "text": "No approvals automated",
+   "style": "termsub",
+   "y": 1040,
+   "in": 24.3,
+   "out": 32.5
+  },
+  {
+   "text": "It runs only on your computer.\nYou still approve what matters.",
+   "style": "body",
+   "y": 1140,
+   "in": 25.4,
+   "out": 32.5
+  },
+  {
+   "text": "Open source. Mac, and now Linux.",
+   "style": "tip",
+   "y": 1340,
+   "in": 28.5,
+   "out": 32.5
+  },
+  {
+   "text": "Pico Pie's verdict:\nfewer tabs, more tea.",
+   "style": "headline",
+   "y": 270,
+   "in": 33,
+   "out": 41
+  },
+  {
+   "text": "Built at Tiny Robot Company.",
+   "style": "sub",
+   "y": 545,
+   "in": 34.2,
+   "out": 41
+  },
+  {
+   "text": "*Link* in bio.",
+   "style": "cta",
+   "y": 625,
+   "in": 35.6,
+   "out": 41
+  }
+ ]
+}
