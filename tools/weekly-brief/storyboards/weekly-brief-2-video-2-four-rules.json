@@ -1,0 +1,191 @@
+{
+ "duration": 42,
+ "footer_at": 38,
+ "wink_at": 36,
+ "scenes": [
+  {
+   "start": 0,
+   "robot": "center",
+   "face": "happy",
+   "wave": true
+  },
+  {
+   "start": 4,
+   "robot": "top",
+   "face": "focus",
+   "nod": true
+  },
+  {
+   "start": 12,
+   "robot": "top",
+   "face": "focus",
+   "nod": true
+  },
+  {
+   "start": 20,
+   "robot": "top",
+   "face": "focus",
+   "nod": true
+  },
+  {
+   "start": 28,
+   "robot": "top",
+   "face": "focus",
+   "nod": true
+  },
+  {
+   "start": 35,
+   "robot": "center",
+   "face": "happy"
+  }
+ ],
+ "texts": [
+  {
+   "text": "Giving an AI agent\nits own *account*?",
+   "style": "headline",
+   "y": 290,
+   "in": 0,
+   "out": 4
+  },
+  {
+   "text": "4 rules first.",
+   "style": "sub",
+   "y": 590,
+   "in": 0.8,
+   "out": 4
+  },
+  {
+   "text": "RULE 01 / 04",
+   "style": "label",
+   "y": 790,
+   "in": 4.4,
+   "out": 12
+  },
+  {
+   "text": "One owner",
+   "style": "term",
+   "y": 850,
+   "in": 4.7,
+   "out": 12
+  },
+  {
+   "text": "A real person",
+   "style": "termsub",
+   "y": 1040,
+   "in": 5.3,
+   "out": 12
+  },
+  {
+   "text": "Someone answers for\nwhat the agent does.",
+   "style": "body",
+   "y": 1140,
+   "in": 6.4,
+   "out": 12
+  },
+  {
+   "text": "RULE 02 / 04",
+   "style": "label",
+   "y": 790,
+   "in": 12.4,
+   "out": 20
+  },
+  {
+   "text": "Least access",
+   "style": "term",
+   "y": 850,
+   "in": 12.7,
+   "out": 20
+  },
+  {
+   "text": "Only what it needs",
+   "style": "termsub",
+   "y": 1040,
+   "in": 13.3,
+   "out": 20
+  },
+  {
+   "text": "Share the folders for the job.\nNot the whole drive.",
+   "style": "body",
+   "y": 1140,
+   "in": 14.4,
+   "out": 20
+  },
+  {
+   "text": "RULE 03 / 04",
+   "style": "label",
+   "y": 790,
+   "in": 20.4,
+   "out": 28
+  },
+  {
+   "text": "Human gate",
+   "style": "term",
+   "y": 850,
+   "in": 20.7,
+   "out": 28
+  },
+  {
+   "text": "Before anything leaves",
+   "style": "termsub",
+   "y": 1040,
+   "in": 21.3,
+   "out": 28
+  },
+  {
+   "text": "Emails, orders, payments:\na person approves first.",
+   "style": "body",
+   "y": 1140,
+   "in": 22.4,
+   "out": 28
+  },
+  {
+   "text": "RULE 04 / 04",
+   "style": "label",
+   "y": 790,
+   "in": 28.4,
+   "out": 35
+  },
+  {
+   "text": "Off switch",
+   "style": "term",
+   "y": 850,
+   "in": 28.7,
+   "out": 35
+  },
+  {
+   "text": "Know who pulls it",
+   "style": "termsub",
+   "y": 1040,
+   "in": 29.3,
+   "out": 35
+  },
+  {
+   "text": "Read its log every week.\nSuspend it in minutes.",
+   "style": "body",
+   "y": 1140,
+   "in": 30.4,
+   "out": 35
+  },
+  {
+   "text": "Pico Pie's tip:\nonboard it like a hire.",
+   "style": "headline",
+   "y": 270,
+   "in": 35.6,
+   "out": 42
+  },
+  {
+   "text": "Probation included.",
+   "style": "sub",
+   "y": 545,
+   "in": 36.8,
+   "out": 42
+  },
+  {
+   "text": "Full checklist: *link* in bio.",
+   "style": "cta",
+   "y": 625,
+   "in": 38,
+   "out": 42
+  }
+ ]
+}

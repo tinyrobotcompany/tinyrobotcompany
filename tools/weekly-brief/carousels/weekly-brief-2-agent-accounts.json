@@ -1,0 +1,11 @@
+{
+ "slides": [
+  {"type": "cover", "label": "WEEKLY BRIEF #2", "title": "AI agents get\ntheir own *accounts*", "text": "Google and Microsoft,\nthis week. Here's\nwhat it means."},
+  {"type": "point", "label": "GOOGLE · 9 DECEMBER", "title": "Minis", "subtitle": "Specialised agents in Workspace", "text": "A team mini gets its own account,\nemail, Drive and calendar.\nIt starts with zero access."},
+  {"type": "point", "label": "MICROSOFT · 9 DECEMBER", "title": "Agent accounts", "subtitle": "Copilot Studio, Frontier preview", "text": "Supported agents get their own\nMicrosoft 365 identity\nin Teams and Outlook."},
+  {"type": "point", "label": "WHY IT MATTERS", "title": "Its own name", "subtitle": "Not a borrowed login", "text": "Only the access it needs.\nEvery action logged as the agent.\nSwitch it off, nobody else."},
+  {"type": "point", "label": "MICROSOFT, 8 DECEMBER", "title": "Like an insider", "subtitle": "Brad Smith, Microsoft president", "text": "\"Each agent should have its own\ndistinct identity and\nexplicit permissions.\""},
+  {"type": "point", "label": "BEFORE YOUR FIRST ONE", "title": "6 checks", "text": "1. One owner\n2. One job\n3. Least access\n4. A human gate\n5. A log someone reads\n6. An off switch", "tip": "Still early: previews, rolling out."},
+  {"type": "cta", "title": "One clear AI\nbriefing a week", "text": "*Follow* @tinyrobotcompany\nand get the Weekly Brief:\nnewsletter link in bio."}
+ ]
+}
