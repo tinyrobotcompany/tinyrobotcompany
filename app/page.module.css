@@ -485,6 +485,8 @@
 }
 .joinTitle { font-size: 1.25rem; font-weight: 500; color: var(--fg); margin-bottom: 0.25rem; }
 .joinText { margin: 0; color: var(--mute); max-width: 62ch; line-height: 1.5; }
+.joinText a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.joinText a:hover { text-decoration-color: var(--fg); }
 
 /* --- Sector examples (illustrative) --- */
 .sectorsHead { margin: clamp(2rem, 4vw, 3rem) 0 1rem; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; }

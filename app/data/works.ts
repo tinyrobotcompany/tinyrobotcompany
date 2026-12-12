@@ -33,7 +33,7 @@ export type Work = {
   /** Apps in private beta get a "Join the beta" button; the rest get a waitlist. */
   beta?: boolean;
   /** Released tools: a direct "get it" link replaces the waitlist, and they stay off the sign-up form. */
-  get?: { label: string; href: string; command?: string };
+  get?: { label: string; href: string; routes: InstallRoute[] };
   /** Hidden from the site (no card, no page, no sign-up) until it's ready to show. */
   hidden?: boolean;
   /** Plain status line: what works today, what's next, how to get one. */
@@ -61,6 +61,9 @@ export type Work = {
 };
 
 type FlowNode = { label: string; sub: string };
+
+/** One way to install a released tool: a command to copy, or a link to the steps. */
+export type InstallRoute = { platform: string; via: string; command?: string; href?: string; note?: string };
 
 /** Every project, including hidden ones. The site uses `works` below. */
 export const allWorks: Work[] = [
@@ -300,7 +303,8 @@ export const allWorks: Work[] = [
       "A local dashboard for running several Claude Code and Codex agents at once: every session on one screen, the ones that need you first, each terminal live in the browser.",
     intro: [
       "When several coding agents run at once, the moment that matters is easy to miss: an agent waiting on a permission prompt, a question for you, a finished piece of work. Switchboard puts every Claude Code and Codex session from the last day on one screen, grouped by Git repository, and lifts the ones that need you to the top. Working sessions move; sessions waiting for you pulse.",
-      "\"New agent\" starts Claude Code or Codex in a terminal of Switchboard's own, which you use live in the page; switching away keeps it running. A session running elsewhere shows its details, and \"Continue in terminal\" resumes it here. It runs on your own Mac or Linux machine and listens on 127.0.0.1 only. It never approves anything for you: approvals stay with the person, in the real terminal.",
+      "\"New agent\" starts Claude Code or Codex in a terminal of Switchboard's own, which you use live in the page; switching away keeps it running. A session running elsewhere shows its details, and \"Continue in terminal\" resumes it here. It runs on your own machine and listens on 127.0.0.1 only. It never approves anything for you: approvals stay with the person, in the real terminal.",
+      "It runs on macOS (Apple silicon and Intel) and Linux (x64 and arm64). Install it with Homebrew on either, or on Ubuntu and Debian from its signed apt repository. Each release also attaches .deb files and self-contained archives that carry their own .NET.",
     ],
     highlights: [
       {
@@ -331,12 +335,26 @@ export const allWorks: Work[] = [
     get: {
       label: "Install it",
       href: "https://github.com/tinyrobotcompany/Switchboard#install-macos",
-      command: "brew install tinyrobotcompany/tap/switchboard",
+      routes: [
+        {
+          platform: "macOS and Linux",
+          via: "Homebrew",
+          command: "brew install tinyrobotcompany/tap/switchboard",
+          note: "Then run switchboard. It installs tmux too, and each new release when it starts.",
+        },
+        {
+          platform: "Ubuntu 24.04+ and Debian 13+",
+          via: "Signed apt repository",
+          command: "sudo apt install switchboard",
+          href: "https://github.com/tinyrobotcompany/Switchboard#install-linux",
+          note: "After adding the repository and its key (three commands in the README). New releases come with apt upgrade.",
+        },
+      ],
     },
     status: {
-      today: "Every Claude Code and Codex session on one screen, with agents started and driven in the browser",
+      today: "Every Claude Code and Codex session on one screen, with agents started and driven in the browser, on macOS and Linux",
       next: "Acceptance runs on my own daily agent work",
-      availability: "Free and open source (Apache 2.0), for macOS and Linux",
+      availability: "Free and open source (Apache 2.0): Homebrew on macOS and Linux, apt on Ubuntu and Debian",
     },
     visual: {
       kind: "screen",
@@ -421,6 +439,9 @@ export const allWorks: Work[] = [
 export const works: Work[] = allWorks.filter((w) => !w.hidden);
 
 export const getWork = (slug: string) => works.find((w) => w.slug === slug);
+
+/** The names of the works at a stage, in page order, for the status ticker: "Tempo · Waveform One". */
+export const namesAt = (stage: Stage) => works.filter((w) => w.stage === stage).map(fullName).join(" · ");
 
 export const repoUrl = (w: Work) => `https://github.com/${w.repo.owner}/${w.repo.name}`;
 

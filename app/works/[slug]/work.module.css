@@ -98,18 +98,51 @@
 .framedScreen { display: block; width: 100%; height: auto; }
 .screens .browserAddress { display: none; }
 
-/* The install command, under the tagline. */
-.command {
-  display: inline-flex;
+/* Install routes, under the tagline. */
+.installs {
+  list-style: none;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 10px;
+  max-width: 880px;
+}
+.install {
+  display: flex;
+  flex-direction: column;
   gap: 0.6rem;
-  margin: 0 0 1.5rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  min-width: 0;
+}
+.installHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.installHead span:first-child { color: var(--fg); }
+.installHead a { color: var(--fg-2); text-decoration: none; display: inline-flex; gap: 0.35rem; align-items: center; white-space: nowrap; }
+.installHead a:hover { color: var(--fg); }
+.installNote { margin: 0; font-size: 0.85rem; line-height: 1.5; color: var(--mute); }
+.command {
+  display: flex;
+  gap: 0.6rem;
+  margin: 0;
   padding: 0.6rem 0.9rem;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: var(--surface);
   font-family: var(--font-mono);
   font-size: 13px;
   color: var(--fg);
+  background: var(--bg);
   max-width: 100%;
   overflow-x: auto;
   white-space: nowrap;

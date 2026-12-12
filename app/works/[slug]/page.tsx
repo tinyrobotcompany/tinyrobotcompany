@@ -116,8 +116,23 @@ export default async function WorkPage({ params }: PageProps<"/works/[slug]">) {
 
           <p className={styles.lede}>{work.tagline}</p>
 
-          {work.get?.command && (
-            <code className={styles.command}><span aria-hidden="true">$</span> {work.get.command}</code>
+          {work.get && (
+            <ul className={styles.installs} aria-label="Ways to install">
+              {work.get.routes.map((r) => (
+                <li key={r.platform} className={styles.install}>
+                  <div className={styles.installHead}>
+                    <span>{r.platform}</span>
+                    {r.href ? (
+                      <a href={r.href} target="_blank" rel="noopener noreferrer">{r.via} <Arrow /></a>
+                    ) : (
+                      <span>{r.via}</span>
+                    )}
+                  </div>
+                  {r.command && <code className={styles.command}><span aria-hidden="true">$</span> {r.command}</code>}
+                  {r.note && <p className={styles.installNote}>{r.note}</p>}
+                </li>
+              ))}
+            </ul>
           )}
 
           <div className={base.heroActions}>

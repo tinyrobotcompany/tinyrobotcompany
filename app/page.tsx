@@ -60,7 +60,7 @@ function ShowcaseCard({ work, version }: { work: Work; version: string }) {
         </div>
         <WorkTitle work={work} />
         <p className={styles.cardDesc}>{work.summary}</p>
-        {work.get?.command && <code className={styles.showcaseCommand}>$ {work.get.command}</code>}
+        {work.get?.routes[0].command && <code className={styles.showcaseCommand}>$ {work.get.routes[0].command}</code>}
         <p className={styles.cardStatusLine}>{work.status.availability}</p>
         <div className={styles.cardFoot}>
           <span>{work.stack.join(" · ")}</span>
@@ -435,7 +435,8 @@ export default async function Home() {
               <div className={styles.joinTitle}>Want one?</div>
               <p className={styles.joinText}>
                 The apps are in iPhone beta, coming soon to the App Store, with Android in development. The devices
-                are prototypes. Join a beta, or get on the waitlist to hear first when one is ready.
+                are prototypes. Join a beta, or get on the waitlist to hear first when one is ready.{" "}
+                <Link href="/works/switchboard/">Switchboard</Link> is out now, free for macOS and Linux.
               </p>
             </div>
             <Link className={`${styles.btn} ${styles.btnPrimary}`} href="/join/">

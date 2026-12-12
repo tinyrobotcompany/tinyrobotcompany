@@ -1,6 +1,7 @@
 import styles from "./ticker.module.css";
 import { DAY_RATE_EUR, euro, site } from "../data/site";
 import { BUILD_FROM_EUR } from "../data/build-levels";
+import { namesAt } from "../data/works";
 
 const ITEMS: Array<React.ReactNode> = [
   <span key="live" className="inline-flex items-center gap-2">
@@ -11,10 +12,13 @@ const ITEMS: Array<React.ReactNode> = [
     Simon Holmes, PhD / <em>AI engineer &amp; solutions architect</em>
   </span>,
   <span key="ship">
-    In beta: <em>Voxa · Déjà Groove</em>, App Store soon
+    In beta: <em>{namesAt("TestFlight beta")}</em>, App Store soon
+  </span>,
+  <span key="out">
+    Out now: <em>{namesAt("Released")}</em>, free for macOS &amp; Linux
   </span>,
   <span key="bench">
-    On the bench: <em>Tempo · Waveform One</em>
+    On the bench: <em>{namesAt("Prototype")}</em>
   </span>,
   <span key="offer">
     Advice &amp; training: <em>{euro(DAY_RATE_EUR)} / day</em> · Building: <em>from {euro(BUILD_FROM_EUR)} / day, by complexity</em>
