@@ -3,6 +3,26 @@
 What changed on [tinyrobotcompany.io](https://tinyrobotcompany.io), newest first.
 Each version is also a [GitHub release](https://github.com/tinyrobotcompany/tinyrobotcompany/releases).
 
+## v1.7.3 · 2026-12-12
+
+Release notes for the merges that went out without one. Nothing changes on the site.
+
+- **Changelog:** dated entries for v1.6.1 to v1.6.9 (30 November to 12 December) and v1.7.1 to v1.7.2 (12 December), each with its tag and GitHub release on its own merge commit
+- **Changesets:** the two `.changeset` notes from the contact card and Wallet card are now in this changelog, so their files are removed
+
+## v1.7.2 · 2026-12-12
+
+Weekly Brief video renderer. Nothing changes on the site.
+
+- **First frame:** text set to appear at the start is fully visible on frame 0, and Pico Pie is on screen from the first frame; the old fall-in is now opt-in (`"drop_in": true`). TikTok data showed about half of viewers leaving within the first second, while frame 0 was still black
+
+## v1.7.1 · 2026-12-12
+
+Weekly Brief playbook. Nothing changes on the site.
+
+- **LinkedIn:** posts in Simon's own voice, a first line that stands alone before "…see more", one idea per post, a real question at the end and the blog link in the first comment
+- **YouTube Shorts:** each video gets its own title, description with sources and call to action, and tags
+
 ## v1.7.0 · 2026-12-12
 
 Switchboard joins the bench.
@@ -12,6 +32,55 @@ Switchboard joins the bench.
 - **Home page:** a full-width Switchboard card in the bench, with its overview screen; the bench introduction and the "Want one?" strip mention it
 - **Released works:** a work that is already out gets a direct install link instead of a waitlist, and stays off the waitlist form
 - **Blog:** the Switchboard post is linked from its work page once it is published
+
+## v1.6.9 · 2026-12-12
+
+- **Blog:** "Switchboard: one screen for all my coding agents", the first "From the bench" post, embargoed until Monday 14 December at 07:30 (Paris), plus the storyboard for its Pico Pie video
+
+## v1.6.8 · 2026-12-12
+
+- **Blog:** Weekly Brief #2, "AI agents get their own work accounts", embargoed until Monday 14 December at 07:30 (Paris)
+- **Weekly Brief:** plan entry for Issue #2, and the storyboards and carousel spec for its videos
+
+## v1.6.7 · 2026-12-09
+
+Weekly Brief plan. Nothing changes on the site.
+
+- **Blog posts:** every issue proposes a blog post, published only when Simon says yes; Issue #2 always includes the Switchboard post and its video
+
+## v1.6.6 · 2026-12-09
+
+- **Repository:** `.worktrees/` is ignored, so temporary git worktrees can live inside the project folder. Nothing changes on the site
+
+## v1.6.5 · 2026-12-09
+
+Weekly Brief playbook, reworked after Issue #1. Nothing changes on the site.
+
+- **Strategy:** the goal (interest that turns into development, training and workshop contracts), five pillars (agents at work, control and trust, physical AI, AI research explained, and "from the bench") and one main topic a week across every channel
+- **Weekly output:** newsletter, blog post, three LinkedIn posts, the Instagram carousel and three Pico Pie videos
+- **Research and sources:** a trend sheet from the big vendors' own channels before the topic is chosen, and numbered superscript citations matching the sources list
+- **Plan:** `PLAN.md` keeps running threads, known dates, a topic log and the pillar rotation, in place of the fixed 13-week calendar
+
+## v1.6.4 · 2026-12-07
+
+- **Embargoed blog posts:** a post can carry a `publishAt` time; the blog pages and the RSS feed leave it out until then, so its PR can merge as soon as it's approved
+- **Monday rebuilds:** the site rebuilds on Monday at 07:32 Paris time (summer and winter), with a later safety-net run, so embargoed posts go live on time
+
+## v1.6.3 · 2026-12-07
+
+- **Blog:** Weekly Brief #1, "Where the EU AI Act stands now": the 2 December 2026 changes, the full timeline and a checklist for small companies, with Adobe's Cyber Monday AI-traffic data and LG's two-legged robot
+- **Weekly Brief:** storyboards for the issue's Pico Pie videos and its carousel spec
+
+## v1.6.2 · 2026-11-30
+
+- **Apple Wallet card:** Simon's signed Wallet business card, with its source images and the signing and renewal steps. No private key or signing credentials are in the repository
+- **Contact QR codes:** the website QR and the downloadable PNG and SVG show the red robot, and still carry the full contact details for offline scanning
+
+## v1.6.1 · 2026-11-30
+
+- **Contact card:** a new `/simon/` page with Simon's contact details, and a downloadable QR (PNG and SVG) that holds the full contact card, so a phone can save it without opening a web page
+- **NFC:** `/simon/contact.vcf` serves the contact file directly, for an NFC sticker to open
+- Simon's mobile number is published with his explicit approval
 
 ## v1.6.0 · 2026-11-27
 
