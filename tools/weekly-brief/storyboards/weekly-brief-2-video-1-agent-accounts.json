@@ -1,0 +1,157 @@
+{
+ "duration": 41,
+ "footer_at": 37,
+ "wink_at": 35.2,
+ "scenes": [
+  {
+   "start": 0,
+   "robot": "center",
+   "face": "happy",
+   "wave": true
+  },
+  {
+   "start": 4,
+   "robot": "top",
+   "face": "focus",
+   "nod": true
+  },
+  {
+   "start": 13,
+   "robot": "top",
+   "face": "focus",
+   "nod": true
+  },
+  {
+   "start": 22,
+   "robot": "top",
+   "face": "focus",
+   "nod": true
+  },
+  {
+   "start": 31.5,
+   "robot": "center",
+   "face": "happy"
+  }
+ ],
+ "texts": [
+  {
+   "text": "This new colleague\nhas an *email*.",
+   "style": "headline",
+   "y": 290,
+   "in": 0,
+   "out": 4
+  },
+  {
+   "text": "It's an AI agent.",
+   "style": "sub",
+   "y": 590,
+   "in": 0.8,
+   "out": 4
+  },
+  {
+   "text": "THIS WEEK",
+   "style": "label",
+   "y": 790,
+   "in": 4.4,
+   "out": 13
+  },
+  {
+   "text": "Own accounts",
+   "style": "term",
+   "y": 850,
+   "in": 4.7,
+   "out": 13
+  },
+  {
+   "text": "Google and Microsoft",
+   "style": "termsub",
+   "y": 1040,
+   "in": 5.3,
+   "out": 13
+  },
+  {
+   "text": "AI agents get their own login,\nemail and storage.\nGoogle calls them minis.",
+   "style": "body",
+   "y": 1140,
+   "in": 6.4,
+   "out": 13
+  },
+  {
+   "text": "WHY IT'S GOOD",
+   "style": "label",
+   "y": 790,
+   "in": 13.4,
+   "out": 22
+  },
+  {
+   "text": "Its own name",
+   "style": "term",
+   "y": 850,
+   "in": 13.7,
+   "out": 22
+  },
+  {
+   "text": "Not your password",
+   "style": "termsub",
+   "y": 1040,
+   "in": 14.3,
+   "out": 22
+  },
+  {
+   "text": "Only the access it needs.\nEvery action under its name.\nSwitch it off, nobody else.",
+   "style": "body",
+   "y": 1140,
+   "in": 15.4,
+   "out": 22
+  },
+  {
+   "text": "THE CATCH",
+   "style": "label",
+   "y": 790,
+   "in": 22.4,
+   "out": 31.5
+  },
+  {
+   "text": "Still early",
+   "style": "term",
+   "y": 850,
+   "in": 22.7,
+   "out": 31.5
+  },
+  {
+   "text": "Previews, rolling out",
+   "style": "termsub",
+   "y": 1040,
+   "in": 23.3,
+   "out": 31.5
+  },
+  {
+   "text": "Google: new Business customers first.\nMicrosoft: Frontier preview.\nCheck your plan.",
+   "style": "body",
+   "y": 1140,
+   "in": 24.4,
+   "out": 31.5
+  },
+  {
+   "text": "Pico Pie's take:\nnice badge, new rules.",
+   "style": "headline",
+   "y": 270,
+   "in": 32,
+   "out": 41
+  },
+  {
+   "text": "Treat agents like new hires.",
+   "style": "sub",
+   "y": 545,
+   "in": 33.2,
+   "out": 41
+  },
+  {
+   "text": "Weekly Brief: *link* in bio.",
+   "style": "cta",
+   "y": 625,
+   "in": 34.6,
+   "out": 41
+  }
+ ]
+}

@@ -40,6 +40,100 @@ export const isPublished = (p: Post, now: number = Date.now()) =>
 /** Every post, including hidden ones. The site uses `posts` below. */
 export const allPosts: Post[] = [
   {
+    slug: "weekly-brief-2-agent-accounts",
+    title: "Weekly Brief #2: AI agents are getting their own work accounts",
+    date: "2026-12-14",
+    publishAt: "2026-12-14T07:30:00+01:00",
+    summary:
+      "Google and Microsoft started giving AI agents work accounts of their own this week: an identity, an email address, limited access. Here's why that helps you stay in control, and six checks before you create the first one. Plus AI answering small-business phones and what an AI request costs in electricity.",
+    tags: ["Weekly Brief"],
+    works: [],
+    body: [
+      {
+        type: "p",
+        text: "This week two of the biggest makers of office software started giving AI agents something new: a work account of their own. We explain what changed, why it is good news for control, and what to decide before you create the first one.",
+      },
+      { type: "h", text: "1. AI agents are getting their own work accounts" },
+      {
+        type: "p",
+        text: "What happened: on 9 December, Google began a phased global rollout of its Gemini agent in Google Workspace and introduced \"minis\" in preview: specialised agents for one function, role or project. A team mini gets its own verified Workspace account, an email address, Drive storage, a calendar and a cloud computer, and it starts with no access to private data until people share folders, email threads or chat spaces with it.¹ The same day, Microsoft said that agent accounts in Copilot Studio are now in its Frontier preview, so eligible organisations can give supported agents their own Microsoft 365 identity to work in Teams and Outlook.²",
+      },
+      {
+        type: "p",
+        text: "Why it matters: until now, many agents worked by borrowing a person's login. An agent with its own account can be given only the access it needs, its actions are recorded under its own name, and it can be switched off without touching anyone else's account. Microsoft's president, Brad Smith, argued for exactly this a day earlier: AI agents \"should be governed like potential insider risks\", and \"each agent should have its own distinct identity and explicit permissions\".³",
+      },
+      {
+        type: "p",
+        text: "What it means for your business: treat an agent like a new hire on probation. Give it a named owner, a short list of the folders and systems it may use, and a human approval before anything leaves the company. Google says its agent pauses for confirmation before external actions, and that admins can set human-in-the-loop rules and get audit trails.¹ Both offers are early: Google starts with new self-service Business Standard and Business Plus customers, with existing customers following over the coming weeks, and Microsoft's agent accounts are a preview for organisations in its Frontier programme.¹ ²",
+      },
+      { type: "h", text: "Before you give an agent an account: six checks" },
+      {
+        type: "list",
+        items: [
+          "One owner: a named person answers for what the agent does.",
+          "One job: write its task in one sentence. If you can't, it isn't ready.",
+          "Least access: share the folders and systems the job needs, nothing more.",
+          "A human gate: anything that leaves the company (emails, orders, payments) waits for a person's approval.",
+          "A log someone reads: check what it did every week for the first month.",
+          "An off switch: know who can suspend the account, and how fast.",
+        ],
+      },
+      { type: "h", text: "2. One in five small businesses now lets AI answer the phone" },
+      {
+        type: "p",
+        text: "What happened: Quo, a business phone provider, reported on 10 December that 19.3% of the small businesses on its platform had an AI agent ready to answer incoming calls in October 2026, up from 4.4% a year earlier. The data covers more than 100,000 paying businesses in the US and Canada and 313 million calls. Businesses using AI missed 55.3% of their after-hours calls, against 86.1% for those without it.⁴",
+      },
+      {
+        type: "p",
+        text: "Why it matters: answering the phone is a narrow, repetitive job with a clear result, which is exactly where agents tend to prove themselves first. These are one vendor's own customers, so the figures describe Quo's users, not all small businesses.⁴ What it means for your business: before buying anything, count your missed calls for a week, and note when they happen. That number tells you whether a phone agent is worth a trial.",
+      },
+      { type: "h", text: "3. What an AI request really costs in electricity" },
+      {
+        type: "p",
+        text: "What happened: OpenAI published its own estimate on 9 December, based on real ChatGPT and Codex requests from July 2026. The median request used 0.33 watt-hours of electricity; the average was 2.9 watt-hours, because a small share of long, demanding jobs use far more than a typical question. Average electricity per request fell 27% between March and July. The figures leave out training, API traffic, chip manufacturing and building data centres.⁵",
+      },
+      {
+        type: "p",
+        text: "Why it matters: the median is the typical request; the average includes the heavy ones. Agents that work for minutes on a multi-step task live in that heavy tail. What it means for your business: when you price an agent, ask the supplier for the cost of a completed task, not of a single question. The long jobs drive the bill.",
+      },
+      { type: "h", text: "Microsoft and Nvidia this week" },
+      {
+        type: "list",
+        items: [
+          "Microsoft: memory in Copilot Studio is now generally available, so agents can keep useful context across conversations and automated runs. Admins can also set spending policies for agents or environments, with limits and alerts, and follow Copilot Credit consumption.² For a small company: set a spending limit before the first agent goes live.",
+          "Nvidia: at the NeurIPS research conference, Nvidia presented a set of open models, including Nemotron-Cascade, a family of open reasoning models that won a best paper award, and Alpamayo 2 Edge, a 2-billion-parameter model for robot and vehicle navigation, available on Hugging Face. Its GR00T 2 model for humanoid robots is due to follow.⁶ For a business: open models can run on infrastructure you choose, which matters when data has to stay in-house.",
+        ],
+      },
+      { type: "h", text: "From the bench (this one's ours)" },
+      {
+        type: "p",
+        text: "We run several coding agents at once, and we kept meeting this week's question: which agent is waiting for a person? Switchboard is the small open-source dashboard Simon built to answer it: every Claude Code and Codex session on one screen, the ones that need you first. It runs on your own machine, listens on 127.0.0.1 only, and never automates approvals. Version 0.33.0, released on 11 December, added Linux packages alongside the Mac.⁷ The build notes: https://www.tinyrobotcompany.io/blog/switchboard-one-screen-for-coding-agents/",
+      },
+      { type: "h", text: "One thing to try this week" },
+      {
+        type: "p",
+        text: "Find every automation or AI tool in your company that logs in as a person: a shared mailbox, your own account, a former employee's. For each one, write down who owns it and what it can reach. That list is your starting point for agent accounts.",
+      },
+      {
+        type: "p",
+        text: "Not sure which job to hand to an agent first, or what access it really needs? We run short use-case workshops for small and mid-sized teams: write to hello@tinyrobotcompany.io.",
+      },
+      { type: "h", text: "Sources" },
+      {
+        type: "list",
+        items: [
+          "1. Google Workspace Blog, Welcome to the agentic workspace: introducing the Gemini agent and minis in Google Workspace, 9 December 2026: https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace",
+          "2. Microsoft Copilot Blog, New and improved: MCP apps, msagent CLI, and other powerful agent capabilities in Microsoft Copilot Studio, 9 December 2026: https://www.microsoft.com/en-us/copilot/blog/copilot-studio/new-and-improved-mcp-apps-msagent-cli-and-other-powerful-agent-capabilities-in-microsoft-copilot-studio/",
+          "3. Brad Smith, Official Microsoft Blog, AI safety can't wait: We need bold action now to protect the public, 8 December 2026: https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+          "4. Quo via PR Newswire, The Smallest Businesses Are Winning the AI Adoption Race, 10 December 2026: https://finance.yahoo.com/small-business/articles/smallest-businesses-winning-ai-adoption-160000945.html",
+          "5. OpenAI, How much water and electricity does AI use?, 9 December 2026: https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+          "6. NVIDIA Blog, NVIDIA Open Models Invite Researchers to Break Ground Across Fields, 7 December 2026: https://blogs.nvidia.com/blog/neurips-open-models-research/",
+          "7. Switchboard repository, README and release v0.33.0, GitHub, 11 December 2026: https://github.com/tinyrobotcompany/Switchboard",
+        ],
+      },
+    ],
+  },
+  {
     slug: "switchboard-one-screen-for-coding-agents",
     title: "Switchboard: one screen for all my coding agents",
     date: "2026-12-14",
