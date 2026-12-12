@@ -10,8 +10,11 @@ Storyboard format (see storyboards/example-3-ai-terms.json):
   "scenes": [ {"start": 0, "robot": "center", "face": "happy", "nod": false}, ... ],
   "texts":  [ {"text": "Line one\\nline *two*", "style": "headline", "y": 290, "in": 0.5, "out": 4.0}, ... ],
   "footer_at": 37.5,          # shows tinyrobotcompany.io near the bottom from this time
-  "wink_at": 35.6             # Pico Pie winks from this time to the end
+  "wink_at": 35.6,            # Pico Pie winks from this time to the end
+  "drop_in": false            # optional; true makes Pico Pie fall in from above during the first 0.9 s
 }
+A text with "in": 0 is fully visible on the very first frame (no fade), and Pico Pie is on screen from frame 0
+unless "drop_in" is true. Put the hook at "in": 0: most viewers decide in the first second.
 robot: "center" (big, lower half) or "top" (small, top; leaves room for cards/explanations)
 face: happy | focus (blinks) | wink
 styles: hero (one short line only), headline, sub, label, term, termsub, body, tip, cta, card
@@ -166,7 +169,8 @@ class Text:
     def draw(self, frame, t):
         if not (self.t_in <= t < self.t_out):
             return
-        a_in = ease_io((t - self.t_in) / 0.45)
+        # Text that starts at 0 is fully visible on the very first frame: viewers decide in under a second.
+        a_in = 1.0 if self.t_in <= 0 else ease_io((t - self.t_in) / 0.45)
         a = a_in * (1 - ease_io((t - (self.t_out - 0.3)) / 0.3) if t > self.t_out - 0.3 else a_in)
         if a <= 0:
             return
@@ -214,7 +218,7 @@ class Video:
         a, b = LAYOUT[prev.get("robot", "center")], LAYOUT[cur.get("robot", "center")]
         x = ease_io((t - cur["start"]) / 0.8)
         cx, cy, sc = (lerp(a[k], b[k], x) for k in range(3))
-        if t < 0.9:
+        if self.b.get("drop_in", False) and t < 0.9:  # opt-in: robot falls in from above
             cy = lerp(-500, cy, ease_out_back(t / 0.9))
         ang = 0.0
         if cur.get("nod") and cur["start"] + 0.6 <= t < cur["start"] + 1.2:
