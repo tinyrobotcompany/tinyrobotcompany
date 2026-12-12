@@ -87,11 +87,11 @@ leader about. No filler.
 | Fri evening – Sun noon | Simon reviews, asks for changes, writes "approved" | Same session |
 | Mon 07:30 | Newsletter | MailerLite, group "Weekly Brief" |
 | Mon 07:30 | Blog post | tinyrobotcompany.io/blog (merged on approval, embargoed until Mon 07:30, see below) |
-| Mon 12:30 | LinkedIn post 1 | Company page (Simon schedules) |
-| Mon 18:30 | Video 1 + Instagram carousel | TikTok, plus the same video on Instagram Reels and YouTube Shorts (Simon schedules) |
-| Wed 12:30 | LinkedIn post 2 | Company page (Simon schedules) |
+| Mon 12:30 | LinkedIn post 1 | Simon's profile, shared by the company page (Simon schedules) |
+| Mon 18:30 | Video 1 + Instagram carousel | TikTok, Instagram Reels, and YouTube Shorts with its own title and description (Simon schedules) |
+| Wed 12:30 | LinkedIn post 2 | Simon's profile, shared by the company page (Simon schedules) |
 | Wed 18:30 | Video 2 | TikTok, Reels, Shorts (Simon schedules) |
-| Fri 12:30 | LinkedIn post 3 | Company page (Simon schedules) |
+| Fri 12:30 | LinkedIn post 3 | Simon's profile, shared by the company page (Simon schedules) |
 | Sun 18:30 | Video 3 | TikTok, Reels, Shorts (Simon schedules) |
 
 Issue numbers: #1 is Monday 7 December 2026; add one per week.
@@ -150,16 +150,38 @@ Issue numbers: #1 is Monday 7 December 2026; add one per week.
   render it, open `contact-sheet.png` and check nothing overlaps, then send Simon every slide PNG in
   order, with an Instagram caption, 4–6 hashtags and the source links. A slide is read in about 3 seconds, so keep text short.
 
-### 5. LinkedIn posts (three per week, formal)
-- Posted by the company, not by Pico Pie. Formal, measured, business-focused, **no emojis**, no hype,
-  120–200 words each, all on the week's topic but each with its own angle:
-  1. **Monday:** the topic and why it matters to a business leader, with the link to the blog post.
-  2. **Wednesday:** the deeper angle: a big-vendor move (Microsoft, Nvidia, others) or a research result,
-     and our reading of it. This is where expertise shows.
-  3. **Friday:** practical: how a company would actually start, a "from the bench" example, or a
-     checklist, ending with the week's call to action.
-- Link to the site with the full `www` address. Put the three posts in their own section **near the top**
-  of the review message, each with its day and time.
+### 5. LinkedIn posts (three per week)
+LinkedIn is the business window: these posts are what makes a business owner think "this person knows
+what they're talking about". They must be worth reading, not a summary of the news.
+- **Voice:** Simon's, in the first person, as he'd say it to a client over coffee. Confident, plain,
+  with an opinion. Written so it works from his personal profile (preferred) and the company page.
+- **The first line is everything:** it must stand alone before LinkedIn's "…see more" (under about 150
+  characters) and make people want the rest: a surprising fact, a tension, or a sharp opinion. Never start
+  with "This week…", a company name or a date.
+- **Shape:** one idea per post. Short paragraphs of one or two sentences, with white space. A concrete
+  example or picture ("the founder's login", "a shared mailbox") rather than abstract wording. Say what you
+  think and why. 120 to 250 words.
+- **End:** a real question people can answer from their own experience (it drives comments), then the
+  week's call to action or the link. Put the blog link in the post's first comment rather than the post
+  itself, and say so in the review message.
+- **No emojis, no hashtag walls** (at most three relevant hashtags), no hype words ("game-changer",
+  "revolutionary"), no invented anecdotes: only use Simon's own experience if it is in the repo, the blog or
+  something he has said.
+- **The three posts:** Monday, the topic and Simon's take; Wednesday, the deeper angle (a big-vendor move
+  or research result, and what it really means); Friday, practical: how a company would start, a "from the
+  bench" example or a checklist, ending with the call to action.
+- Put the three posts in their own section **near the top** of the review message, each with its day and
+  time and the text for its first comment.
+
+### 5b. YouTube Shorts (for each of the three videos)
+The same video files go to YouTube Shorts, but YouTube needs its own text, written for search:
+- **Title** (under 70 characters): what the video answers, in words people search for, ending with
+  `#Shorts`. E.g. "AI agents now get their own work email #Shorts".
+- **Description** (3 to 6 lines): one sentence on what the video covers, the week's call to action with
+  hello@tinyrobotcompany.io, the blog link with `www`, then "Sources:" with the full URLs.
+- **Tags:** 5 to 8 search terms.
+- Give these in the review message under each video, next to the TikTok caption, and add a row to the
+  schedule for each upload.
 
 ### 6. "From the bench": our own products (pillar 5)
 Our products (for now [Switchboard](https://github.com/tinyrobotcompany/Switchboard) and the
