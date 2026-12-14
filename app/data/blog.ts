@@ -25,10 +25,12 @@ export type Post = {
   /** Hidden from the blog and the RSS feed (e.g. its project is hidden). */
   hidden?: boolean;
   /**
-   * Embargo: the post stays out of the site and the feed until this moment
-   * (ISO date-time with offset, e.g. "2026-12-14T07:30:00+01:00"). The site is
-   * a static export, so the post appears at the first build after this time;
-   * the deploy workflow rebuilds on Monday mornings for this.
+   * Embargo: the post stays out of the blog list and the feed until this
+   * moment (ISO date-time with offset, e.g. "2026-12-14T07:30:00+01:00"). The
+   * site is a static export, so it is listed at the first build after this
+   * time; the deploy workflow rebuilds on Monday mornings for this. Its own
+   * page is exported straight away, kept out of search engines until then
+   * (see `isExported` and `postRobots`).
    */
   publishAt?: string;
 };
@@ -421,6 +423,24 @@ export const allPosts: Post[] = [
 export const posts: Post[] = allPosts.filter((p) => isPublished(p));
 
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
+
+/**
+ * True when the post's own page is exported: every post that is not hidden,
+ * embargoed ones included. The newsletter links to the post when it goes out,
+ * and that link must work even if the Monday rebuild runs late (GitHub's
+ * scheduled runs can be hours late). The blog list and the RSS feed still
+ * wait for the embargo (`posts` above).
+ */
+export const isExported = (p: Post) => !p.hidden;
+
+/** The posts that get a page of their own. */
+export const pagePosts: Post[] = allPosts.filter(isExported);
+
+export const getPagePost = (slug: string) => pagePosts.find((p) => p.slug === slug);
+
+/** Keeps a page out of search engines while its post is still embargoed. */
+export const postRobots = (p: Post, now: number = Date.now()) =>
+  isPublished(p, now) ? undefined : { index: false, follow: false };
 
 export const postsForWork = (workSlug: string) => posts.filter((p) => p.works.includes(workSlug));
 

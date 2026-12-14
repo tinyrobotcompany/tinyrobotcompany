@@ -8,19 +8,20 @@ import { RightArrow } from "../../components/Icons";
 import { SiteFooter, SiteHeader } from "../../components/SiteChrome";
 import { Spotlight } from "../../components/Spotlight";
 import { NewsletterBox } from "../NewsletterBox";
-import { formatDate, getPost, posts, type Block } from "../../data/blog";
+import { formatDate, getPagePost, pagePosts, postRobots, type Block } from "../../data/blog";
 import { fullName, getWork } from "../../data/works";
 
 export function generateStaticParams() {
-  return posts.map((p) => ({ slug: p.slug }));
+  return pagePosts.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
-  const post = getPost((await params).slug);
+  const post = getPagePost((await params).slug);
   if (!post) return {};
   return {
     title: post.title,
     description: post.summary,
+    robots: postRobots(post),
     openGraph: { type: "article", title: post.title, description: post.summary, publishedTime: post.date },
   };
 }
@@ -37,7 +38,7 @@ function BlockView({ block }: { block: Block }) {
 }
 
 export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
-  const post = getPost((await params).slug);
+  const post = getPagePost((await params).slug);
   if (!post) notFound();
   const related = post.works.map(getWork).filter((w) => w !== undefined);
 

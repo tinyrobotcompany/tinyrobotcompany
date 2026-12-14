@@ -124,9 +124,11 @@ Issue numbers: #1 is Monday 7 December 2026; add one per week.
   numbers as the newsletter, and end with a "Sources" `list` whose items start `1.`, `2.`, …
 - Set the embargo: `publishAt: "<Monday>T07:30:00+01:00"` (use `+02:00` when Paris is on summer time,
   from the last Sunday of March to the last Sunday of October). The post stays out of the site and the
-  RSS feed until then, even once merged.
+  RSS feed until then, even once merged. Its own page is live as soon as the merge has deployed (kept out
+  of search engines until `publishAt`), so the newsletter link works whenever the email goes out.
 - Branch `weekly-brief/<N>`, run `npm test`, open a PR. Because of the embargo the PR can be merged as soon
-  as Simon approves; the Monday-morning rebuild of the site (07:32 Paris) is what publishes it.
+  as Simon approves; the Monday-morning rebuild of the site (07:32 Paris) is what adds it to the blog and
+  the feed. GitHub can run that rebuild hours late, so never rely on it for a link in the newsletter.
 
 ### 3. Three Pico Pie videos (vertical, 35–45 s each)
 - **Video 1 (Monday):** the week's biggest story, explained.
@@ -217,11 +219,16 @@ or when the week's topic is pillar 5. Read the repo by cloning it into the scrat
 - Simon never presses send in MailerLite or merges a PR himself: his reply is enough.
 - Simon replies with changes in the same session; revise and re-send only what changed.
 - On **"approved"**, straight away and in the same reply:
-  1. schedule the MailerLite campaign for Monday 07:30 Europe/Paris;
-  2. for each blog PR **Simon said to publish**, check its `publishAt` is that Monday 07:30 Paris and its CI is green, then **merge it** (the
-     embargo keeps it off the site until then; the Monday rebuild publishes it);
+  1. for each blog PR **Simon said to publish**, check its `publishAt` is that Monday 07:30 Paris and its CI is green, then **merge it** (the
+     embargo keeps it off the blog list and the feed until then);
+  2. wait for that merge's "Deploy site" run on `main` to succeed, then open **every link in the
+     newsletter that points to tinyrobotcompany.io** and check each returns 200. Only then schedule the
+     MailerLite campaign for Monday 07:30 Europe/Paris. **Never schedule a newsletter with a link that
+     does not open:** if one fails, stop and tell Simon (Issue #2 went out with a 404 because the post
+     only appeared at the Monday rebuild, which GitHub never ran on time);
   3. use `send_later` for Monday at 07:50 Europe/Paris to come back and **check only**: the campaign
-     shows as sent and the Monday "Deploy site" run on `main` succeeded. Tell Simon if either failed.
+     shows as sent, the post is on https://www.tinyrobotcompany.io/blog/ and every newsletter link still
+     returns 200. Tell Simon at once if any of it failed; starting "Deploy site" by hand needs his OK.
   Confirm all of this to Simon. Social posts are scheduled by Simon in each platform.
 - Why merge on approval: the merge must happen while Simon is in the session. An unattended reminder
   firing on Monday morning is not allowed to merge a PR by itself (this blocked Issue #1's 07:25 merge).
