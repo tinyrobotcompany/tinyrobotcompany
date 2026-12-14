@@ -46,9 +46,9 @@ export const legal = {
   registration: "Registre national des entreprises (RNE, INPI), registered on 4 December 2026",
   activity: "IT systems and software consulting (NAF/APE 62.02A)",
   vatNumber: null as string | null, // not issued yet, e.g. "FR12 133433292"
-  shareCapital: null as string | null, // not provided yet
+  shareCapital: "€1,000" as string | null,
   address: "3 allée de Malezieu, 92290 Châtenay-Malabry, France", // head office
-  publicationDirector: "Simon Holmes",
+  publicationDirector: "Dr Simon Holmes, Président",
   email: EMAIL,
   host: {
     name: "Microsoft Ireland Operations Limited (Azure Static Web Apps)",

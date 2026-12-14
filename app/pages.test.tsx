@@ -61,6 +61,11 @@ describe("legal notice", () => {
     expect(html).toContain("3 allée de Malezieu, 92290 Châtenay-Malabry, France");
   });
 
+  it("gives the share capital and the publication director", () => {
+    expect(html).toMatch(/Share capital<\/dt>\s*<dd>€1,000<\/dd>/);
+    expect(html).toContain("Dr Simon Holmes, Président");
+  });
+
   it("no longer says the company is being set up", () => {
     expect(html).not.toMatch(/being set up|once the company is registered|as an individual/i);
   });
