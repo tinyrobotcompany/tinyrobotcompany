@@ -34,6 +34,6 @@ export function LegalPage({
 }
 
 /** A value that isn't known yet renders as an explicit placeholder. */
-export function Field({ value, todo = "To be completed once the company is registered" }: { value: string | null; todo?: string }) {
+export function Field({ value, todo }: { value: string | null; todo: string }) {
   return value ? <>{value}</> : <span className={styles.todo}>[{todo}]</span>;
 }

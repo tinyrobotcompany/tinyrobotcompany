@@ -34,24 +34,27 @@ export const socials: Social[] = [
 ];
 
 /**
- * Legal identity for the legal notice (mentions légales / Impressum).
- * The company is not registered yet: every `null` renders as a visible
- * "to be completed" placeholder. Fill these in once registration is done.
+ * Legal identity for the legal notice (mentions légales / Impressum), from the
+ * company's official registration (INSEE / INPI). A `null` renders as a
+ * visible placeholder until the value is known.
  */
 export const legal = {
-  publisher: "Simon Holmes",
-  legalForm: null as string | null, // e.g. "SASU" or "Entrepreneur individuel (EI)"
-  registration: null as string | null, // e.g. "RCS Paris 123 456 789" / SIREN
-  vatNumber: null as string | null, // e.g. "FR12 123456789"
-  shareCapital: null as string | null, // only for companies (e.g. SASU)
-  address: null as string | null, // registered office
+  publisher: "TINY ROBOT COMPANY (TRC)", // dénomination, as registered
+  legalForm: "SAS (société par actions simplifiée)",
+  siren: "133 433 292",
+  siret: "133 433 292 00017", // head office
+  registration: "Registre national des entreprises (RNE, INPI), registered on 4 December 2026",
+  activity: "IT systems and software consulting (NAF/APE 62.02A)",
+  vatNumber: null as string | null, // not issued yet, e.g. "FR12 133433292"
+  shareCapital: null as string | null, // not provided yet
+  address: "3 allée de Malezieu, 92290 Châtenay-Malabry, France", // head office
   publicationDirector: "Simon Holmes",
   email: EMAIL,
   host: {
     name: "Microsoft Ireland Operations Limited (Azure Static Web Apps)",
     address: "One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, D18 P521, Ireland",
   },
-  lastUpdated: "2026-11-25",
+  lastUpdated: "2026-12-14",
 };
 
 export const euro = (n: number) =>
