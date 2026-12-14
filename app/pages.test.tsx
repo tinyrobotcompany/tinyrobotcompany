@@ -51,15 +51,37 @@ describe("legal notice", () => {
     expect(html).toMatch(/Publication director/);
   });
 
-  it("shows explicit placeholders for registration details not yet known", () => {
-    const missing = [legal.legalForm, legal.registration, legal.vatNumber, legal.address].filter((v) => v === null);
-    const placeholders = html.match(/To be completed once the company is registered/g) ?? [];
-    expect(placeholders.length).toBe(missing.length);
+  it("gives the company's registered details", () => {
+    expect(legal.publisher).toBe("TINY ROBOT COMPANY (TRC)");
+    expect(html).toContain("SAS (société par actions simplifiée)");
+    expect(html).toContain("133 433 292");
+    expect(html).toContain("133 433 292 00017");
+    expect(html).toContain("RNE");
+    expect(html).toContain("62.02A");
+    expect(html).toContain("3 allée de Malezieu, 92290 Châtenay-Malabry, France");
+  });
+
+  it("gives the share capital and the publication director", () => {
+    expect(html).toMatch(/Share capital<\/dt>\s*<dd>€1,000<\/dd>/);
+    expect(html).toContain("Dr Simon Holmes, Président");
+  });
+
+  it("no longer says the company is being set up", () => {
+    expect(html).not.toMatch(/being set up|once the company is registered|as an individual/i);
+  });
+
+  it("marks the VAT number as pending until it is issued", () => {
+    expect(legal.vatNumber).toBeNull();
+    expect(html).toMatch(/VAT number<\/dt>\s*<dd><span[^>]*>\[Pending: not yet issued\]/);
   });
 });
 
 describe("privacy policy", () => {
   const html = renderToStaticMarkup(<Privacy />);
+
+  it("names the company as data controller", () => {
+    expect(html).toMatch(/The data controller is TINY ROBOT COMPANY \(TRC\), SAS/);
+  });
 
   it("states there are no cookies or analytics", () => {
     expect(html).toMatch(/no cookies/i);

@@ -3,6 +3,13 @@
 What changed on [tinyrobotcompany.io](https://tinyrobotcompany.io), newest first.
 Each version is also a [GitHub release](https://github.com/tinyrobotcompany/tinyrobotcompany/releases).
 
+## v1.7.5 · 2026-12-14
+
+The legal notice and privacy policy now carry the company's registered details.
+
+- **Legal notice:** published by TINY ROBOT COMPANY (TRC), SAS, with its head office in Châtenay-Malabry, SIREN 133 433 292, SIRET 133 433 292 00017, registration in the RNE (INPI) on 4 December 2026, its activity (NAF/APE 62.02A), its share capital of €1,000 and its publication director, Dr Simon Holmes, Président. The VAT number is shown as pending until it is issued. The "being set up as a company" notice is gone
+- **Privacy policy:** the data controller is now the company, at its head office address
+
 ## v1.7.4 · 2026-12-14
 
 Newsletter links to the week's blog post always open.

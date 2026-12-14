@@ -13,23 +13,19 @@ export default function LegalNotice() {
       kicker="Legal · Mentions légales · Impressum"
       title="Legal notice"
       updated={legal.lastUpdated}
-      notice={
-        <>
-          {site.name} is in the process of being set up as a company. Registration details below are
-          placeholders and will be completed as soon as registration is final. Until then, the site is
-          published by {legal.publisher} as an individual.
-        </>
-      }
     >
       <h2>Publisher<small>Éditeur du site · Anbieter</small></h2>
       <dl>
+        <dt>Company</dt>        <dd>{legal.publisher}</dd>
         <dt>Trading name</dt>   <dd>{site.name}</dd>
-        <dt>Published by</dt>   <dd>{legal.publisher}</dd>
-        <dt>Legal form</dt>     <dd><Field value={legal.legalForm} /></dd>
-        <dt>Registration</dt>   <dd><Field value={legal.registration} /></dd>
-        <dt>VAT number</dt>     <dd><Field value={legal.vatNumber} /></dd>
-        <dt>Share capital</dt>  <dd><Field value={legal.shareCapital} todo="If applicable, once registered" /></dd>
-        <dt>Address</dt>        <dd><Field value={legal.address} /></dd>
+        <dt>Legal form</dt>     <dd>{legal.legalForm}</dd>
+        <dt>Share capital</dt>  <dd><Field value={legal.shareCapital} todo="To be added" /></dd>
+        <dt>Head office</dt>    <dd>{legal.address}</dd>
+        <dt>SIREN</dt>          <dd>{legal.siren}</dd>
+        <dt>SIRET</dt>          <dd>{legal.siret} (head office)</dd>
+        <dt>Registration</dt>   <dd>{legal.registration}</dd>
+        <dt>Activity</dt>       <dd>{legal.activity}</dd>
+        <dt>VAT number</dt>     <dd><Field value={legal.vatNumber} todo="Pending: not yet issued" /></dd>
         <dt>Email</dt>          <dd><a href={`mailto:${legal.email}`}>{legal.email}</a></dd>
       </dl>
 

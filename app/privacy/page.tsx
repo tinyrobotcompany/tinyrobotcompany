@@ -22,7 +22,7 @@ export default function Privacy() {
     >
       <h2>Who is responsible</h2>
       <p>
-        The data controller is {legal.publisher}, trading as {site.name}. Contact:{" "}
+        The data controller is {legal.publisher}, SAS, trading as {site.name}, {legal.address}. Contact:{" "}
         <a href={`mailto:${legal.email}`}>{legal.email}</a>. Full details are in the{" "}
         <a href="/legal/">legal notice</a>.
       </p>

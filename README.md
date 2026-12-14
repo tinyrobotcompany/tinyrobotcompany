@@ -32,7 +32,7 @@ Live at **[www.tinyrobotcompany.io](https://www.tinyrobotcompany.io)**.
 | `/blog/<slug>/` | One page per post |
 | `/join/` | One sign-up form for the app betas and the device waitlists (`?for=<slug>` preselects a product) |
 | `/simon/` | Simon’s digital business card, with contact download and QR code |
-| `/legal/` | Legal notice (placeholders until the company is registered) |
+| `/legal/` | Legal notice (company details; VAT number to be added) |
 | `/privacy/` | Privacy policy |
 
 ## Getting started
