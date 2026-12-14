@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { allPosts, formatDate, getPost, isPublished, posts, postsForWork, type Post } from "./blog";
+import { allPosts, formatDate, getPagePost, getPost, isExported, isPublished, posts, postRobots, postsForWork, type Post } from "./blog";
 import { getWork } from "./works";
 import { rssFeed } from "../lib/rss";
 
@@ -48,6 +48,24 @@ describe("blog posts", () => {
     expect(isPublished(embargoed, Date.parse("2026-12-14T07:30:00+01:00"))).toBe(true);
     expect(isPublished(base)).toBe(true);
     expect(isPublished({ ...embargoed, hidden: true }, Date.parse("2027-01-01T00:00:00Z"))).toBe(false);
+  });
+
+  it("exports an embargoed post's page at once, so a link sent before the rebuild still works", () => {
+    const base: Post = { slug: "x", title: "x", date: "2026-12-14", summary: "", tags: [], works: [], body: [] };
+    const embargoed = { ...base, publishAt: "2026-12-14T07:30:00+01:00" };
+    expect(isExported(embargoed)).toBe(true);
+    expect(isExported(base)).toBe(true);
+    expect(isExported({ ...embargoed, hidden: true })).toBe(false);
+    for (const p of posts) expect(getPagePost(p.slug)).toBe(p);
+    for (const p of allPosts.filter((x) => x.hidden)) expect(getPagePost(p.slug)).toBeUndefined();
+  });
+
+  it("keeps an embargoed page out of search engines until its publishAt time", () => {
+    const base: Post = { slug: "x", title: "x", date: "2026-12-14", summary: "", tags: [], works: [], body: [] };
+    const embargoed = { ...base, publishAt: "2026-12-14T07:30:00+01:00" };
+    expect(postRobots(embargoed, Date.parse("2026-12-14T07:29:00+01:00"))).toEqual({ index: false, follow: false });
+    expect(postRobots(embargoed, Date.parse("2026-12-14T07:30:00+01:00"))).toBeUndefined();
+    expect(postRobots(base)).toBeUndefined();
   });
 
   it("have a valid publishAt with a time-zone offset when embargoed", () => {

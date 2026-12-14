@@ -3,6 +3,13 @@
 What changed on [tinyrobotcompany.io](https://tinyrobotcompany.io), newest first.
 Each version is also a [GitHub release](https://github.com/tinyrobotcompany/tinyrobotcompany/releases).
 
+## v1.7.4 · 2026-12-14
+
+Newsletter links to the week's blog post always open.
+
+- **Blog posts:** an embargoed post now has its own page as soon as it is merged, so the link in the newsletter works even when GitHub runs the Monday rebuild late. Until its publish time the post stays off the blog list and the RSS feed, and its page tells search engines not to index it. Weekly Brief #2 went out on 14 December with a link that returned 404 because the rebuild had not run
+- **Weekly Brief playbook:** the newsletter is scheduled only after the post's merge has deployed and every site link in it opens; the Monday check now also opens the links
+
 ## v1.7.3 · 2026-12-12
 
 Release notes for the merges that went out without one. Nothing changes on the site.
