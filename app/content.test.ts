@@ -50,8 +50,25 @@ describe("stale or inconsistent facts", () => {
     expect(occurrences(/Signal Sketchbook|Small Voice|Servo Loom|Retina Kit/)).toEqual([]);
   });
 
-  it("states one location (Paris), not Brussels", () => {
+  it("states one location (Anywhere), not Brussels or Paris", () => {
     expect(occurrences(/Brussels/)).toEqual([]);
+    // Tempo's Paris-region transit is a product fact, not the studio's location.
+    expect(occurrences(/Paris/).filter((p) => p !== "app/data/works.ts")).toEqual([]);
+    expect(occurrences(/→ anywhere|↔ Anywhere/)).toEqual([]);
+  });
+
+  it("gives ten years leading AI engineering in the About section", () => {
+    const page = files.find((f) => f.path === "app/page.tsx")!.text;
+    expect(page).toMatch(/ten years <span className=\{styles\.serif\}>leading AI engineering/);
+    expect(page).not.toMatch(/and eight <span/);
+  });
+
+  it("shows Switchboard first on the bench, before the featured project", () => {
+    const page = files.find((f) => f.path === "app/page.tsx")!.text;
+    const bench = page.slice(page.indexOf("className={styles.bento}"));
+    const switchboard = bench.indexOf("<ShowcaseCard work={w(\"switchboard\")}");
+    expect(switchboard).toBeGreaterThan(-1);
+    expect(switchboard).toBeLessThan(bench.indexOf("styles.cardFeature"));
   });
 
   it("has no dated availability like 'Q4 2026', '2 slots' or 'Booking 2027'", () => {
