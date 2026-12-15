@@ -3,6 +3,15 @@
 What changed on [tinyrobotcompany.io](https://tinyrobotcompany.io), newest first.
 Each version is also a [GitHub release](https://github.com/tinyrobotcompany/tinyrobotcompany/releases).
 
+## v1.8.0 · 2026-12-15
+
+The studio works from anywhere, the robot can be nudged, and Switchboard leads the bench.
+
+- **Location:** the site now gives the studio's location as "Anywhere", with no mention of Paris. This covers the hero line, the status ticker, the rates panel, the bench's availability card, the About section and the footer. The legal notice keeps the registered head office address
+- **Mascot:** touch the robot with the mouse (or a finger) and she gets a playful nudge away from it. A faster swipe gives a harder push. She tips over a little and winks, then eases back to her usual bounce within about a second. Without interaction nothing changes, and with reduced motion she stays still as before
+- **R&D section:** Switchboard, the one tool that is out now, comes first as a full-width card marked "Out now". Below it come Voxa with the availability card, then Déjà Groove, Tempo and Waveform One. The intro paragraph now starts with Switchboard
+- **About:** the statement now says ten years leading AI engineering, matching the track record
+
 ## v1.7.5 · 2026-12-14
 
 The legal notice and privacy policy now carry the company's registered details.

@@ -24,7 +24,7 @@ const ITEMS: Array<React.ReactNode> = [
     Advice &amp; training: <em>{euro(DAY_RATE_EUR)} / day</em> · Building: <em>from {euro(BUILD_FROM_EUR)} / day, by complexity</em>
   </span>,
   <span key="loc">
-    Location: <em>{site.location} ↔ Anywhere</em>
+    Location: <em>{site.location}</em>
   </span>,
   <span key="dom">◆ tinyrobotcompany.io</span>,
 ];

@@ -12,8 +12,8 @@ export const DAY_RATE_EUR = 1500;
 export const site = {
   name: "Tiny Robot Company",
   owner: "Simon Holmes, PhD",
-  location: "Paris",
-  travel: "Available to travel anywhere",
+  /** Where the work happens: remote, on site, any country. */
+  location: "Anywhere",
   /** Earliest start date for new consulting work. */
   nextStart: "January 2027",
   availability: "From January 2027",

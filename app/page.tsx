@@ -47,7 +47,7 @@ function WorkCard({ work, version, className }: { work: Work; version: string; c
   );
 }
 
-/** A released tool, full width, with its screen bleeding off the card's edge. */
+/** The bench's headline: a released tool, full width, with its screen bleeding off the card's edge. */
 function ShowcaseCard({ work, version }: { work: Work; version: string }) {
   const shot = work.visual?.kind === "screen" ? work.visual : null;
   return (
@@ -55,8 +55,8 @@ function ShowcaseCard({ work, version }: { work: Work; version: string }) {
       aria-label={`${fullName(work)}: ${work.tagline}`}>
       <div className={styles.showcaseText}>
         <div className={styles.cardLabel}>
-          <span>{work.no} · <em>{work.year}</em></span>
-          <span>{work.stage} · {version}</span>
+          <span><span className={styles.liveDot} aria-hidden="true" /> Out now · <em>{work.year}</em></span>
+          <span>{work.no} · {work.stage} · {version}</span>
         </div>
         <WorkTitle work={work} />
         <p className={styles.cardDesc}>{work.summary}</p>
@@ -117,7 +117,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
 export default async function Home() {
   const versions = await latestVersions(works);
   const w = (slug: string) => getWork(slug)!;
-  const featured = w("voxa");
+  const lead = w("voxa");
 
   return (
     <>
@@ -131,7 +131,7 @@ export default async function Home() {
           <div>
             <div className={styles.heroMeta}>
               <span><span className={styles.liveDot} aria-hidden="true" /> Consulting · <em>{site.availability}</em></span>
-              <span>{site.location} <em>→ anywhere</em></span>
+              <span>Location · <em>{site.location}</em></span>
               <span><a className={styles.heroMail} href={`mailto:${EMAIL}`}>{EMAIL}</a></span>
             </div>
 
@@ -212,7 +212,7 @@ export default async function Home() {
               </dl>
               <dl className={styles.rateTerms}>
                 <dt>VAT</dt>       <dd>Prices exclude VAT</dd>
-                <dt>Base</dt>      <dd>{site.location} · {site.travel.toLowerCase()}</dd>
+                <dt>Base</dt>      <dd>{site.location}</dd>
                 <dt>Languages</dt> <dd>{site.languageLine}</dd>
                 <dt>Cloud</dt>     <dd>Cloud-agnostic: AWS, Azure or Google Cloud</dd>
                 <dt>Capacity</dt>  <dd>Max. {capacity.maxClients} clients at a time</dd>
@@ -352,38 +352,41 @@ export default async function Home() {
           </div>
 
           <p className={styles.benchLede}>
-            The apps and devices I build for myself, with the same tools and discipline I bring to client work:
-            realtime voice, local-first apps, edge AI on small chips, and a dashboard for running AI coding agents. The
-            apps are heading for the App Store, the devices are working prototypes, Switchboard is out now, and the
-            code is public.
+            Out now: Switchboard, the open-source dashboard I use to run AI coding agents, free for macOS and Linux.
+            Around it, the apps and devices I build for myself with the same tools and discipline I bring to client
+            work: realtime voice, local-first apps and edge AI on small chips. The apps are heading for the App Store,
+            the devices are working prototypes, and the code is public.
           </p>
 
           <div className={styles.bento}>
-            {/* Featured */}
+            {/* Headline: the released tool comes first */}
+            <ShowcaseCard work={w("switchboard")} version={versions.switchboard} />
+
+            {/* Lead app, then the rest of the bench */}
             <Link
               className={`${styles.card} ${styles.cardFeature}`}
-              href={`/works/${featured.slug}`}
-              aria-label={`${fullName(featured)}, featured project: ${featured.tagline}`}
+              href={`/works/${lead.slug}`}
+              aria-label={`${fullName(lead)}: ${lead.tagline}`}
             >
               <div className={styles.cardLabel}>
-                <span>Featured · <em>{featured.year}</em></span>
-                <span>{featured.no} · {featured.stage} · {versions[featured.slug]}</span>
+                <span>{lead.no} · <em>{lead.year}</em></span>
+                <span>{lead.stage} · {versions[lead.slug]}</span>
               </div>
               <div className={styles.cardHead}>
-                {featured.icon && <AppIcon src={featured.icon} name={fullName(featured)} size={48} />}
-                <WorkTitle work={featured} />
+                {lead.icon && <AppIcon src={lead.icon} name={fullName(lead)} size={48} />}
+                <WorkTitle work={lead} />
               </div>
-              <p className={styles.cardDesc}>{featured.summary}</p>
-              <p className={styles.cardStatusLine}>{featured.status.availability}</p>
+              <p className={styles.cardDesc}>{lead.summary}</p>
+              <p className={styles.cardStatusLine}>{lead.status.availability}</p>
               <div className={styles.featureVisual}>
-                {featured.visual?.kind === "family" ? (
-                  <CharacterPlate characters={featured.visual.characters} />
+                {lead.visual?.kind === "family" ? (
+                  <CharacterPlate characters={lead.visual.characters} />
                 ) : (
-                  <FlowStrip flow={featured.flow} />
+                  <FlowStrip flow={lead.flow} />
                 )}
               </div>
               <div className={styles.cardFoot}>
-                <span>{featured.stack.join(" · ")}</span>
+                <span>{lead.stack.join(" · ")}</span>
                 <span className={styles.cardArrow}><Arrow /></span>
               </div>
             </Link>
@@ -397,7 +400,7 @@ export default async function Home() {
               <dl className={styles.statusGrid}>
                 <dt>Intro call</dt><dd className={styles.statusUp}>Free · 30 min</dd>
                 <dt>First reply</dt><dd>Within 2 working days</dd>
-                <dt>Base</dt><dd>{site.location} → anywhere</dd>
+                <dt>Base</dt><dd>{site.location}</dd>
               </dl>
               <div className={styles.cardFoot}>
                 <span>Book a free intro call</span>
@@ -408,8 +411,6 @@ export default async function Home() {
             <WorkCard work={w("deja-groove")} version={versions["deja-groove"]} className={styles.cardSide} />
             <WorkCard work={w("tempo")} version={versions.tempo} className={styles.cardHalf} />
             <WorkCard work={w("waveform-one")} version={versions["waveform-one"]} className={styles.cardHalf} />
-
-            <ShowcaseCard work={w("switchboard")} version={versions.switchboard} />
 
             {/* AI Function, Standing Start — field work, links to the track record */}
             <a className={`${styles.card} ${styles.cardFull}`} href="#record">
@@ -458,7 +459,7 @@ export default async function Home() {
           <div className={styles.statementBody}>
             <p className={styles.statementQuote}>
               <span className={styles.mute}>Before the bench,</span> fifteen years inside factories and their finances,
-              and eight <span className={styles.serif}>leading AI engineering</span> at a global automotive supplier.
+              and ten years <span className={styles.serif}>leading AI engineering</span> at a global automotive supplier.
               <span className={styles.mute}> Shipping software</span> that ran in production, not in slideshows.
               <br />
               <br />
@@ -472,7 +473,7 @@ export default async function Home() {
             <dl className={styles.statementMeta}>
               <dt>Name</dt>            <dd>{site.owner}</dd>
               <dt>Role</dt>            <dd>AI architect, engineer and teacher</dd>
-              <dt>Base</dt>            <dd>{site.location} · {site.travel.toLowerCase()}</dd>
+              <dt>Base</dt>            <dd>{site.location}</dd>
               <dt>Languages</dt>       <dd>{site.languageLine}</dd>
               <dt>Available</dt>       <dd>{site.availability}</dd>
               <dt>Education</dt>       <dd>PhD, University of Cambridge</dd>

@@ -43,7 +43,7 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className={styles.foot}>
-      <div>© <em>{site.name}</em> · 2026 — Assembled by hand in {site.location}.</div>
+      <div>© <em>{site.name}</em> · 2026 — Assembled by hand, {site.location.toLowerCase()}.</div>
       <nav className={styles.footSide} aria-label="Site">
         <Link href="/blog/">Blog</Link>
         <Link href="/newsletter/">Newsletter</Link>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import styles from "./mascot.module.css";
+import { isTouching, nudge, relax } from "./mascotPhysics";
 
 const FACES = ["happy", "focus", "wink", "sleep"] as const;
 type Face = (typeof FACES)[number];
@@ -18,6 +19,10 @@ type Face = (typeof FACES)[number];
  *
  * Face cycles on its own randomised timer (every ~1.4–2.4s), picking one of
  * the three non-current expressions each time.
+ *
+ * Nudge: when the pointer touches her she gets playfully pushed away from it
+ * (harder the faster it moves), tips over a little and winks, then eases
+ * back to her normal cruising speed. Without interaction nothing changes.
  *
  * Falls back to static-centred (default Happy face) under prefers-reduced-motion.
  */
@@ -48,11 +53,15 @@ export function Mascot() {
     let spinning = false;
     let spinStart = 0;
     let spinDir: 1 | -1 = 1;
+    // Extra tilt from a nudge, in degrees; decays back to zero.
+    let tilt = 0;
 
     const SPEED = 95;            // pixels/sec — feels lively without being frantic
     const WOBBLE_AMP = 5;        // degrees (±)
     const WOBBLE_PERIOD_MS = 2000;
     const SPIN_DURATION_MS = 1600;
+    const TILT_DECAY = 6;        // per second (exponential)
+    const NUDGE_COOLDOWN_MS = 300;
 
     /** (Re-)measure the stage and wrap; place the mascot at centre with a random heading. */
     const reset = () => {
@@ -88,6 +97,9 @@ export function Mascot() {
       const w = wrap.getBoundingClientRect();
       const maxX = Math.max(0, s.width - w.width);
       const maxY = Math.max(0, s.height - w.height);
+
+      ({ x: vx, y: vy } = relax({ x: vx, y: vy }, SPEED, dt));
+      tilt *= Math.exp(-TILT_DECAY * dt);
 
       x += vx * dt;
       y += vy * dt;
@@ -141,7 +153,7 @@ export function Mascot() {
         rot = baseAngle + wobble;
       }
 
-      applyTransform(rot);
+      applyTransform(rot + tilt);
       raf = requestAnimationFrame(step);
     };
 
@@ -173,6 +185,38 @@ export function Mascot() {
         scheduleFace();
       }, delay);
     };
+
+    // Nudge: the pointer touching her pushes her away from it.
+    let lastPointer: { x: number; y: number; t: number } | null = null;
+    let lastNudge = -Infinity;
+    const onPointer = (e: PointerEvent) => {
+      const s = stage.getBoundingClientRect();
+      const px = e.clientX - s.left;
+      const py = e.clientY - s.top;
+      const prev = lastPointer;
+      lastPointer = { x: px, y: py, t: e.timeStamp };
+      const elapsed = prev ? (e.timeStamp - prev.t) / 1000 : 0;
+      const pointerVelocity = prev && elapsed > 0 && elapsed < 0.1
+        ? { x: (px - prev.x) / elapsed, y: (py - prev.y) / elapsed }
+        : { x: 0, y: 0 };
+
+      // Untransformed size, so her spin doesn't inflate the hit circle.
+      const centre = { x: x + wrap.offsetWidth / 2, y: y + wrap.offsetHeight / 2 };
+      const r = wrap.offsetWidth * 0.45;
+      if (e.timeStamp - lastNudge < NUDGE_COOLDOWN_MS || !isTouching({ x: px, y: py }, { ...centre, r })) return;
+
+      lastNudge = e.timeStamp;
+      ({ x: vx, y: vy } = nudge({ x: vx, y: vy }, { x: px, y: py }, centre, pointerVelocity, SPEED));
+      tilt = (vx >= 0 ? 1 : -1) * 18;
+      if (currentFace !== "wink") {
+        currentFace = "wink";
+        setFace("wink");
+      }
+    };
+    const onPointerLeave = () => { lastPointer = null; };
+    stage.addEventListener("pointermove", onPointer);
+    stage.addEventListener("pointerdown", onPointer);
+    stage.addEventListener("pointerleave", onPointerLeave);
 
     reset();
     // Reveal on the first animation frame rather than synchronously in the effect.
@@ -219,6 +263,9 @@ export function Mascot() {
       window.clearTimeout(faceTimer);
       window.clearTimeout(spinTimer);
       window.removeEventListener("resize", onResize);
+      stage.removeEventListener("pointermove", onPointer);
+      stage.removeEventListener("pointerdown", onPointer);
+      stage.removeEventListener("pointerleave", onPointerLeave);
       document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);
