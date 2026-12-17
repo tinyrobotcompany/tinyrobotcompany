@@ -11,7 +11,8 @@ Storyboard format (see storyboards/example-3-ai-terms.json):
   "texts":  [ {"text": "Line one\\nline *two*", "style": "headline", "y": 290, "in": 0.5, "out": 4.0}, ... ],
   "footer_at": 37.5,          # shows tinyrobotcompany.io near the bottom from this time
   "wink_at": 35.6,            # Pico Pie winks from this time to the end
-  "drop_in": false            # optional; true makes Pico Pie fall in from above during the first 0.9 s
+  "drop_in": false,           # optional; true makes Pico Pie fall in from above during the first 0.9 s
+  "outfit": "santa"           # optional costume; "santa" swaps the antenna for a Santa hat
 }
 A text with "in": 0 is fully visible on the very first frame (no fade), and Pico Pie is on screen from frame 0
 unless "drop_in" is true. Put the hook at "in": 0: most viewers decide in the first second.
@@ -71,14 +72,42 @@ FACES = {
 }
 RS, PAD = 2.0, 90
 BEACON = (PAD + 150 * RS, PAD + 28 * RS)
+
+# Optional costumes, drawn over the robot in the mascot's 300x320 viewBox, each with the point the
+# beacon rings pulse from. "santa" replaces the antenna with a Santa hat; the rings pulse from its pompom.
+OUTFITS = {
+    "santa": (
+        '<path d="M 60 60 C 74 14 146 -4 198 14 C 238 28 262 58 266 92 L 250 96 C 246 76 236 62 222 60 Z" fill="#B3192B"/>'
+        '<path d="M 70 58 C 86 22 138 8 178 14 C 140 22 116 38 104 58 Z" fill="#FFFFFF" opacity="0.12"/>'
+        '<rect x="44" y="48" width="212" height="28" rx="14" fill="#FBEEDA"/>'
+        '<rect x="44" y="48" width="212" height="28" rx="14" fill="none" stroke="#E7D6BC" stroke-width="2"/>'
+        '<circle cx="258" cy="98" r="15" fill="#FBEEDA"/>'
+        '<circle cx="258" cy="98" r="15" fill="none" stroke="#E7D6BC" stroke-width="2"/>',
+        (258, 98),
+    ),
+}
+
+
+def _beacon(outfit=None):
+    x, y = OUTFITS[outfit][1] if outfit else (150, 28)
+    return (PAD + x * RS, PAD + y * RS)
 LAYOUT = {"center": (540, 1190, 1.0), "top": (540, 520, 0.55)}
 
 
-def _load_robot():
+def _load_robot(outfit=None):
     body = _robot_parts()
+    extra = ""
+    if outfit:
+        if outfit not in OUTFITS:
+            raise SystemExit(f"unknown outfit {outfit!r}; choose from {sorted(OUTFITS)}")
+        extra = OUTFITS[outfit][0]
+        # the costume replaces the antenna (its line and the bulb above the head)
+        body = "\n".join(l for l in body.splitlines()
+                         if not (l.strip().startswith("<line") and 'y1="36"' in l)
+                         and not (l.strip().startswith("<circle") and 'cy="28"' in l))
     out = {}
     for k, face in FACES.items():
-        svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 320">{body}{face}</svg>'
+        svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 320">{body}{face}{extra}</svg>'
         png = cairosvg.svg2png(bytestring=svg.encode(), output_width=int(300 * RS), output_height=int(320 * RS))
         im = Image.open(io.BytesIO(png)).convert("RGBA")
         c = Image.new("RGBA", (im.width + 2 * PAD, im.height + 2 * PAD), (0, 0, 0, 0))
@@ -187,7 +216,8 @@ class Video:
         self.b = board
         self.scenes = sorted(board["scenes"], key=lambda s: s["start"])
         self.texts = [Text(s) for s in board["texts"]]
-        self.robot = _load_robot()
+        self.robot = _load_robot(board.get("outfit"))
+        self.beacon = _beacon(board.get("outfit"))
         hd = Image.new("RGBA", (W, 80), (0, 0, 0, 0))
         d = ImageDraw.Draw(hd)
         d.ellipse([80, 26, 100, 46], fill=ROBOT)
@@ -241,7 +271,7 @@ class Video:
             p = ((t + off) % 1.4) / 1.4
             r, a = lerp(18, 64, p), int(190 * max(0, 1 - p / 0.8))
             if a:
-                bx, by = BEACON
+                bx, by = self.beacon
                 d.ellipse([bx - r, by - r, bx + r, by + r], outline=CREAM + (a,), width=max(2, int(lerp(6, 2, p))))
         if abs(ang) > 0.01:
             im = im.rotate(ang, resample=Image.BICUBIC, center=(im.width / 2, im.height * 0.7))
