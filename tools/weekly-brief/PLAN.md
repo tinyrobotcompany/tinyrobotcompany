@@ -46,6 +46,10 @@ five weeks.
   says to skip it.
 
 ## Prepared in advance
+- **Issue #3 (Mon 21 Dec 2026): Pico Pie wears his Santa look** (Simon's request, 17 Dec). Add `"outfit": "santa"`
+  at the top of every storyboard and carousel spec for that week (`render_video.py` and `render_carousel.py`
+  swap the antenna for a Santa hat; the beacon pulses from the pompom). Ask Simon whether to keep it for the
+  year-end issue (#4, Mon 28 Dec); drop it from Issue #5 (4 Jan 2027).
 - **Done for Issue #2 (prepared 11 Dec):** Switchboard in "From the bench" (PR #26, video, newsletter paragraph,
   Friday LinkedIn post). Kept here until Simon decides on PR #26:
   - the blog post in PR #26 (branch `bench/switchboard-intro`, embargoed to Mon 14 Dec 07:30): re-read the
