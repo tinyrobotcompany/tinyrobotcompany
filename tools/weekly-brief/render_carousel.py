@@ -6,6 +6,7 @@
 
 Spec format (see carousels/example-3-ai-terms.json):
 {
+  "outfit": "santa",   # optional Pico Pie costume, as in the videos
   "slides": [
     {"type": "cover", "label": "AI, EXPLAINED", "title": "3 AI terms you'll\\nhear everywhere", "text": "Here's what they actually mean."},
     {"type": "point", "label": "TERM 01 / 03", "title": "LLM", "subtitle": "Large language model", "text": "...", "tip": "optional red line"},
@@ -89,7 +90,7 @@ def render_slide(slide, i, n, robots):
 def main():
     spec, out = json.loads(Path(sys.argv[1]).read_text()), Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
-    robots = rv._load_robot()
+    robots = rv._load_robot(spec.get("outfit"))
     slides = spec["slides"]
     ims = []
     for i, s in enumerate(slides, 1):
