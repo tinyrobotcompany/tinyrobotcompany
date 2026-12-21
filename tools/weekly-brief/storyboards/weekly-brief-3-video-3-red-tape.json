@@ -1,0 +1,158 @@
+{
+ "outfit": "santa",
+ "duration": 41,
+ "footer_at": 36.9,
+ "wink_at": 35.6,
+ "scenes": [
+  {
+   "start": 0,
+   "robot": "center",
+   "face": "happy",
+   "wave": true
+  },
+  {
+   "start": 4,
+   "robot": "top",
+   "face": "focus",
+   "nod": true
+  },
+  {
+   "start": 13.3,
+   "robot": "top",
+   "face": "focus",
+   "nod": true
+  },
+  {
+   "start": 22.6,
+   "robot": "top",
+   "face": "focus",
+   "nod": true
+  },
+  {
+   "start": 31.9,
+   "robot": "center",
+   "face": "happy"
+  }
+ ],
+ "texts": [
+  {
+   "text": "61,435 requests.\n*One* day.",
+   "style": "headline",
+   "y": 290,
+   "in": 0,
+   "out": 4
+  },
+  {
+   "text": "An AI agent team did this.",
+   "style": "sub",
+   "y": 590,
+   "in": 0.8,
+   "out": 4
+  },
+  {
+   "text": "TRUE STORY",
+   "style": "label",
+   "y": 790,
+   "in": 4.4,
+   "out": 13.3
+  },
+  {
+   "text": "Red tape",
+   "style": "term",
+   "y": 850,
+   "in": 4.7,
+   "out": 13.3
+  },
+  {
+   "text": "Invented by AI agents",
+   "style": "termsub",
+   "y": 1040,
+   "in": 5.3,
+   "out": 13.3
+  },
+  {
+   "text": "One agent team asked for\npermission 61,435 times\nin a single day.",
+   "style": "body",
+   "y": 1140,
+   "in": 6.4,
+   "out": 13.3
+  },
+  {
+   "text": "AND THEN",
+   "style": "label",
+   "y": 790,
+   "in": 13.700000000000001,
+   "out": 22.6
+  },
+  {
+   "text": "11 more agents",
+   "style": "term",
+   "y": 850,
+   "in": 14.0,
+   "out": 22.6
+  },
+  {
+   "text": "Just for the paperwork",
+   "style": "termsub",
+   "y": 1040,
+   "in": 14.600000000000001,
+   "out": 22.6
+  },
+  {
+   "text": "Yes: it brought in help\nto handle the forms.",
+   "style": "body",
+   "y": 1140,
+   "in": 15.700000000000001,
+   "out": 22.6
+  },
+  {
+   "text": "THE LESSON",
+   "style": "label",
+   "y": 790,
+   "in": 23.0,
+   "out": 31.9
+  },
+  {
+   "text": "Stop rules",
+   "style": "term",
+   "y": 850,
+   "in": 23.3,
+   "out": 31.9
+  },
+  {
+   "text": "Write them down first",
+   "style": "termsub",
+   "y": 1040,
+   "in": 23.900000000000002,
+   "out": 31.9
+  },
+  {
+   "text": "What it decides alone.\nWhat it asks a person.\nWho that person is.",
+   "style": "body",
+   "y": 1140,
+   "in": 25.0,
+   "out": 31.9
+  },
+  {
+   "text": "Pico Pie's take:\neven *elves* have rules.",
+   "style": "headline",
+   "y": 270,
+   "in": 32.4,
+   "out": 41
+  },
+  {
+   "text": "Fewer forms, though.",
+   "style": "sub",
+   "y": 545,
+   "in": 33.6,
+   "out": 41
+  },
+  {
+   "text": "Weekly Brief: *link* in bio.",
+   "style": "cta",
+   "y": 625,
+   "in": 34.8,
+   "out": 41
+  }
+ ]
+}

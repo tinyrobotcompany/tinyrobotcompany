@@ -11,6 +11,7 @@ and dates that moved.
 |---|---|---|---|
 | 1 | 7 Dec 2026 | Where the EU AI Act stands now | 2 Control and trust |
 | 2 | 14 Dec 2026 | AI agents get their own work accounts (Google minis, Microsoft agent accounts) | 1 Agents at work |
+| 3 | 21 Dec 2026 | What 43,000 AI agents teach about teamwork (Anthropic Institute scaling report) | 4 AI research, explained |
 
 Rotation rule: don't use the same pillar three weeks running, and touch every pillar at least once in any
 five weeks.
@@ -25,6 +26,11 @@ five weeks.
   repost of the five-point call to action (about 10.7K reactions, 760 comments), Brad Smith's post (about
   1.6K reactions) and Microsoft On the Issues' "AI Safety Can't Wait" white paper. Also present: the
   Microsoft Security Advent calendar and identity security posts (French regional versions).
+  Issue #3's week: Grok models in Copilot through SpaceXSI as a subprocessor, admin setting rolling out since 15 Dec,
+  switched to "All users" on 21 Jan 2027 for tenants that haven't chosen (EU/EFTA tenants stay off by default;
+  MC1595002). Worth a reminder in Issue #6 (18 Jan). Post-quantum: Microsoft moved its hybrid-cryptography target for
+  critical products from 2029 to end 2027 (18 Dec); roadmap due late Jan 2027. LinkedIn, checked 21 Dec: Nadella's
+  repost of it had about 6.8K reactions; Microsoft Developer pushed TypeScript 7.1; Azure, Muse models in Foundry.
   Agent identity moved into products in Issue #2's week: Copilot Studio agent accounts in Frontier preview, memory GA and
   spending policies (9 Dec); Google's Gemini agent and team "minis" with their own Workspace accounts (9 Dec). Watch
   for general availability and pricing of both.
@@ -42,6 +48,7 @@ five weeks.
 ## Known dates
 - CES 2027, Las Vegas: 6–9 Jan (LG's two-legged CLOiD; Nvidia present). Good for a pillar 3 week.
 - 8 Jan 2027: feedback on the EU draft guidelines for the new AI Act bans closes.
+- 21 Jan 2027: Microsoft switches the Grok (SpaceXSI) subprocessor setting to "All users" outside the EU/EFTA.
 - Year-end week (Mon 28 Dec): suggested "2026 in AI, in 10 dates" with a 2027 watchlist, unless Simon
   says to skip it.
 
@@ -63,6 +70,9 @@ five weeks.
   Ask Simon whether to publish it, as for every blog post; merge PR #26 only if he says yes.
 
 ## Growth and results
+TikTok, checked 18 Dec 2026: only two Pico Pie videos posted in the last 14 days (9 Dec: 343 views, 1.8 s average watch,
+0.3% watched to the end, 10% / 3% / 2% still watching at 2 / 5 / 10 s; 12 Dec: 98 views, 1.59 s, 0%, 7% / 4% / 3%).
+No Issue #2 video on TikTok yet. Retention at 2 s fell, not rose.
 TikTok, checked 11 Dec 2026: four Pico Pie videos had 212 to 658 views each, an average watch time of 1.8 to 2.9 s,
 and only 12 to 21% of viewers still watching at 2 s. From Issue #2 the hook text is on screen from the first frame
 (t = 0); keep checking the 2 s figure each week.
