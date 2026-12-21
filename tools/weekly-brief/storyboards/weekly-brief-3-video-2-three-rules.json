@@ -1,0 +1,158 @@
+{
+ "outfit": "santa",
+ "duration": 41,
+ "footer_at": 36.9,
+ "wink_at": 35.6,
+ "scenes": [
+  {
+   "start": 0,
+   "robot": "center",
+   "face": "happy",
+   "wave": true
+  },
+  {
+   "start": 4,
+   "robot": "top",
+   "face": "focus",
+   "nod": true
+  },
+  {
+   "start": 13.3,
+   "robot": "top",
+   "face": "focus",
+   "nod": true
+  },
+  {
+   "start": 22.6,
+   "robot": "top",
+   "face": "focus",
+   "nod": true
+  },
+  {
+   "start": 31.9,
+   "robot": "center",
+   "face": "happy"
+  }
+ ],
+ "texts": [
+  {
+   "text": "More AI agents\nisn't more *done*.",
+   "style": "headline",
+   "y": 290,
+   "in": 0,
+   "out": 4
+  },
+  {
+   "text": "3 rules from 43,000 agents.",
+   "style": "sub",
+   "y": 590,
+   "in": 0.8,
+   "out": 4
+  },
+  {
+   "text": "RULE 01 / 03",
+   "style": "label",
+   "y": 790,
+   "in": 4.4,
+   "out": 13.3
+  },
+  {
+   "text": "Start small",
+   "style": "term",
+   "y": 850,
+   "in": 4.7,
+   "out": 13.3
+  },
+  {
+   "text": "One task, one team",
+   "style": "termsub",
+   "y": 1040,
+   "in": 5.3,
+   "out": 13.3
+  },
+  {
+   "text": "Then measure:\ndid it really get faster?",
+   "style": "body",
+   "y": 1140,
+   "in": 6.4,
+   "out": 13.3
+  },
+  {
+   "text": "RULE 02 / 03",
+   "style": "label",
+   "y": 790,
+   "in": 13.700000000000001,
+   "out": 22.6
+  },
+  {
+   "text": "Bottleneck",
+   "style": "term",
+   "y": 850,
+   "in": 14.0,
+   "out": 22.6
+  },
+  {
+   "text": "Find your microscope",
+   "style": "termsub",
+   "y": 1040,
+   "in": 14.600000000000001,
+   "out": 22.6
+  },
+  {
+   "text": "The one approver, the one system.\nAgents won't speed that up.",
+   "style": "body",
+   "y": 1140,
+   "in": 15.700000000000001,
+   "out": 22.6
+  },
+  {
+   "text": "RULE 03 / 03",
+   "style": "label",
+   "y": 790,
+   "in": 23.0,
+   "out": 31.9
+  },
+  {
+   "text": "Checking",
+   "style": "term",
+   "y": 850,
+   "in": 23.3,
+   "out": 31.9
+  },
+  {
+   "text": "About a third of the work",
+   "style": "termsub",
+   "y": 1040,
+   "in": 23.900000000000002,
+   "out": 31.9
+  },
+  {
+   "text": "Anthropic spends about a third\nof agent output on checks.",
+   "style": "body",
+   "y": 1140,
+   "in": 25.0,
+   "out": 31.9
+  },
+  {
+   "text": "Pico Pie's tip:\nbudget for *checking*.",
+   "style": "headline",
+   "y": 270,
+   "in": 32.4,
+   "out": 41
+  },
+  {
+   "text": "Before you add agents.",
+   "style": "sub",
+   "y": 545,
+   "in": 33.6,
+   "out": 41
+  },
+  {
+   "text": "Weekly Brief: *link* in bio.",
+   "style": "cta",
+   "y": 625,
+   "in": 34.8,
+   "out": 41
+  }
+ ]
+}

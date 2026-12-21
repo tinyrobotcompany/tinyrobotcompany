@@ -1,0 +1,53 @@
+{
+ "outfit": "santa",
+ "slides": [
+  {
+   "type": "cover",
+   "label": "WEEKLY BRIEF #3",
+   "title": "43,000 AI agents.\nWhat they *teach*.",
+   "text": "Rare inside numbers\nfrom an AI lab. The one\nidea worth keeping."
+  },
+  {
+   "type": "point",
+   "label": "ANTHROPIC · 15 DECEMBER",
+   "title": "8 to 1",
+   "subtitle": "Agents vs employees",
+   "text": "About 43,000 agents at once.\nAbout 5,300 staff.\nTeams of 10+: from 1% to 72%."
+  },
+  {
+   "type": "point",
+   "label": "THE IDEA",
+   "title": "Team scaling",
+   "subtitle": "How much faster a bigger team gets",
+   "text": "1 = perfect. 0 = no gain.\n14 tests: 0.38 to 0.91.\nTen painters aren't 10x faster."
+  },
+  {
+   "type": "point",
+   "label": "WHAT GOT BETTER",
+   "title": "Speed",
+   "subtitle": "Slow start, then ahead",
+   "text": "100 agents vs 10:\nhalf the final score ~4x sooner,\n95% of it ~10x sooner."
+  },
+  {
+   "type": "point",
+   "label": "THE BOTTLENECK",
+   "title": "1 microscope",
+   "subtitle": "Can't be multiplied",
+   "text": "8 to 32 agents on one microscope:\nonly ~20% more observations.",
+   "tip": "Yours: the one approver."
+  },
+  {
+   "type": "point",
+   "label": "THE HIDDEN COST",
+   "title": "Checking",
+   "subtitle": "About a third of the output",
+   "text": "And one team asked for\npermission 61,435 times\nin a single day.",
+   "tip": "Write stop rules first."
+  },
+  {
+   "type": "cta",
+   "title": "One clear AI\nbriefing a week",
+   "text": "*Follow* @tinyrobotcompany\nand get the Weekly Brief:\nnewsletter link in bio."
+  }
+ ]
+}

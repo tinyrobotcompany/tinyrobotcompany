@@ -42,6 +42,101 @@ export const isPublished = (p: Post, now: number = Date.now()) =>
 /** Every post, including hidden ones. The site uses `posts` below. */
 export const allPosts: Post[] = [
   {
+    slug: "weekly-brief-3-agent-teams",
+    title: "Weekly Brief #3: What 43,000 AI agents teach us about teamwork",
+    date: "2026-12-21",
+    publishAt: "2026-12-21T07:30:00+01:00",
+    summary:
+      "An AI lab published rare inside numbers on running tens of thousands of AI agents in teams. The one idea worth keeping: ten helpers aren't ten times faster, and your bottleneck stays your bottleneck. Plus a widening AI gap between companies, a maths claim to read carefully, a Copilot setting to check before 21 January, and Microsoft's earlier deadline for quantum-safe encryption.",
+    tags: ["Weekly Brief"],
+    works: [],
+    body: [
+      {
+        type: "p",
+        text: "This week an AI lab published rare inside numbers on what happens when a company runs tens of thousands of AI agents in teams. We explain the one idea worth keeping from it, plus a widening AI gap between companies, a maths claim to read carefully, and a Copilot setting to check before 21 January.",
+      },
+      { type: "h", text: "1. Inside a company where AI agents outnumber staff eight to one" },
+      {
+        type: "p",
+        text: "What happened: on 15 December, the Anthropic Institute, the research arm of the AI company Anthropic, published eight months of data on how its own staff work with AI agents. By October, its most-used internal agent platform had about 43,000 agents running at once, against about 5,300 employees. The median researcher had up to about 10 agents working at the same time, up from about 3 in March, and the share of agents working in teams of ten or more rose from 1% to 72%.¹",
+      },
+      {
+        type: "p",
+        text: "Why it matters: this is one of the first detailed looks at agent teams in daily use. It comes from a company that sells AI, describing its own staff, so read it as a field report, not a forecast for your business. The authors say themselves that more messages and more code do not mean more productivity.¹",
+      },
+      {
+        type: "p",
+        text: "What it means for your business: the useful lessons are not about scale. Bigger teams of agents mostly bought speed, the gains varied a lot from task to task, and the slow part was often something physical or human that could not be multiplied.¹ Start with one task and a small team, and measure whether the work really got faster.",
+      },
+      { type: "h", text: "The idea of the week: why ten helpers aren't ten times faster" },
+      {
+        type: "p",
+        text: "The report measures a \"team scaling factor\": how much faster a bigger team of agents reaches the same result. A score of 1 would mean perfect scaling; 0 means extra agents add nothing. Across 14 internal tests it ranged from 0.38 to 0.91.¹ Think of painters: ten painters finish a house sooner than one, but not ten times sooner, because the first hour goes on deciding who paints which wall.",
+      },
+      {
+        type: "list",
+        items: [
+          "Setup doesn't split: bigger teams started slower, then pulled ahead. A 100-agent team reached half of its final score about 4 times faster than a 10-agent team, and 95% of it about 10 times faster.¹",
+          "A bottleneck stays a bottleneck: with one shared microscope, going from 8 to 32 agents added only about 20% more observations; a second microscope helped far more.¹ In a company, the microscope is the one person who approves invoices, or the one system everything goes through.",
+          "Checking is part of the work: about a third of the agents' output in October went on checking work. By an estimate from May, one engineer would have needed more than ten working weeks to read one week of agent output, which is why the checking was automated.¹",
+          "Agents can invent their own red tape: one agent team asked for permission 61,435 times in a single day, and brought in 11 more agents to handle the paperwork.¹",
+        ],
+      },
+      { type: "h", text: "2. AI use doubled at typical companies, and the leaders pulled further ahead" },
+      {
+        type: "p",
+        text: "What happened: OpenAI published usage data from its business customers on 15 December. At typical firms (the middle of its ChatGPT Enterprise customers), AI use more than doubled over the past year. The top 10% now use 8.1 times as much AI per active user as typical firms, up from 4.9 times in May, and agent products produced 76% of the output, up from 38% six months earlier.²",
+      },
+      {
+        type: "p",
+        text: "Why it matters: \"use\" here means the volume of AI output on one vendor's products, not results or profit, so the gap measures habits, not success.² What it means for your business: OpenAI's own advice for catching up is mostly about people: redesign one workflow around agents, give them documentation and tools, train staff to delegate to agents and check their work, and set security rules from the start.² None of that needs a big budget.",
+      },
+      { type: "h", text: "3. An AI lab claims a proof of a famous maths problem. Read the label" },
+      {
+        type: "p",
+        text: "What happened: on 14 December, OpenAI posted a 45-page manuscript to its public mathematics repository on GitHub that claims a proof of Beal's conjecture, a number theory problem open since 1993. It says the work came from an unreleased internal model.³ ⁴ ⁵ A separate machine-checked proof, written in the Lean language, covers the central statement with a different argument; OpenAI calls the files raw research data and says the parts that are not formalised could contain issues.⁴",
+      },
+      {
+        type: "p",
+        text: "Why it matters: machine checking is a real step forward, but MIT mathematician Andrew Sutherland pointed out that it confirms internal consistency, not that the proof is what the paper claims, and by 17 December no mathematician had publicly confirmed it.⁵ What it means for your business: the same rule applies to every AI claim you read, vendor demos included: \"announced\" and \"posted\" are not \"verified\". Ask who checked it, and how.",
+      },
+      { type: "h", text: "Microsoft and Nvidia this week" },
+      {
+        type: "list",
+        items: [
+          "Microsoft: a new setting in the Microsoft 365 admin center, under \"AI providers operating as Microsoft subprocessors\", controls whether Grok models from SpaceXSI can be used in Copilot. It started rolling out on 15 December switched off; on 21 January 2027 Microsoft will set it to \"All users\" for eligible organisations that have not chosen. Organisations set up in the EU and EFTA stay off by default for now, and Grok also needs usage-based billing before anyone can use it.⁶ For a small company: decide before 21 January, and select \"No users\" if you don't want it.",
+          "Microsoft: on 18 December, Microsoft moved its target for switching its critical products and services to \"hybrid\" cryptography (today's encryption combined with algorithms designed to resist quantum computers) from 2029 to the end of 2027. Its reason: AI can now find new attacks on the mathematics behind today's encryption. It advises keeping a living list of where you use cryptography, staying current on patches and moving to TLS 1.3, and promises a detailed roadmap in late January.⁷ For a small company: ask your IT provider which of your systems can't be updated, and start there.",
+          "Nvidia: Nemotron 3.5 Decision, released on 15 December, is a small open model (8 billion parameters) that doesn't write text. It chooses between options you define, such as which tool to use or whether an action is allowed, and gives a probability for each; Nvidia reports a median of about 18 milliseconds per decision.⁸ For a business, it's the same lesson as the agent report: let a small, fast model handle routine choices, and send the unsure cases to a bigger model or a person.",
+          "Nvidia: on 17 December, the French AI company Mistral AI released previews of Mistral 5 Nano and Flash, open-weight models it pretrained jointly with Nvidia through Nvidia's Nemotron Coalition. Nano runs on a single Nvidia Hopper GPU, and Mistral says the models are free to use unless you are a model host or a big company making a lot of money from them.⁹ For a European business: a capable model from a European lab that you can run on infrastructure you choose. These are previews, so check the licence and wait for the final release before you build on them.",
+        ],
+      },
+      { type: "h", text: "One thing to try this week" },
+      {
+        type: "p",
+        text: "Pick one task you would hand to an agent and write its stop rules on one page: what it may decide alone, what it must ask a person about, and who that person is. It guards against both extremes: an agent that never asks, and one that asks 61,435 times.",
+      },
+      {
+        type: "p",
+        text: "Want your team to get good at handing work to AI agents, and checking what comes back? We run hands-on training for small and mid-sized teams: write to hello@tinyrobotcompany.io.",
+      },
+      { type: "h", text: "Sources" },
+      {
+        type: "list",
+        items: [
+          "1. The Anthropic Institute, Evidence from scaling agents at Anthropic, 15 December 2026: https://www.anthropic.com/institute/scaling-agents",
+          "2. OpenAI, AI use is accelerating. So is the gap between companies., 15 December 2026: https://openai.com/index/enterprise-ai-in-2027/",
+          "3. OpenAI, Beal's conjecture and primes of order three (manuscript, openai/math on GitHub), 14 December 2026: https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf",
+          "4. Unite.AI, OpenAI Releases Model-Generated Proof of Beal's Conjecture, 15 December 2026: https://www.unite.ai/openai-releases-model-generated-proof-of-beals-conjecture/",
+          "5. AI Weekly, OpenAI posts claimed proof of Beal's conjecture to GitHub, 16 December 2026: https://aiweekly.co/alerts/openai-posts-claimed-proof-of-beals-conjecture-to-github",
+          "6. Microsoft 365 Message Center, MC1595002: Expanded availability of Grok models through SpaceXSI as a Microsoft subprocessor, 16 December 2026: https://mc.merill.net/message/MC1595002",
+          "7. Microsoft Security Blog, Accelerating the transition to stronger cryptography, 18 December 2026: https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
+          "8. NVIDIA Technical Blog, NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents, 15 December 2026: https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+          "9. Mistral AI, Mistral 5. Nano and Flash, 17 December 2026: https://mistral.ai/news/mistral-5/",
+        ],
+      },
+    ],
+  },
+  {
     slug: "weekly-brief-2-agent-accounts",
     title: "Weekly Brief #2: AI agents are getting their own work accounts",
     date: "2026-12-14",
