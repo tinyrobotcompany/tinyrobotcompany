@@ -1,0 +1,53 @@
+{
+ "outfit": "santa",
+ "slides": [
+  {
+   "type": "cover",
+   "label": "AI AND YOUR SECURITY",
+   "title": "Hackers' AI agents left\n*5 lessons* for you",
+   "text": "Microsoft read the logs\non the attackers' own servers."
+  },
+  {
+   "type": "point",
+   "label": "LESSON 1 · THE COST",
+   "title": "$30",
+   "subtitle": "5 days, 25 banks targeted",
+   "text": "Estimated AI cost of one\nattack setup Microsoft found.\nCheap attacks reach everyone.",
+   "tip": "Lesson 5 is the fix."
+  },
+  {
+   "type": "point",
+   "label": "LESSON 2 · THE SPEED",
+   "title": "9 minutes",
+   "subtitle": "The attackers' own claim",
+   "text": "One log says 19.25 million\nrecords left six database\ntables in nine minutes."
+  },
+  {
+   "type": "point",
+   "label": "LESSON 3 · THE SCALE",
+   "title": "12,551",
+   "subtitle": "Possible attack hosts",
+   "text": "Linked to one open-source\nAI attack kit, ARTEX,\nin 71 countries."
+  },
+  {
+   "type": "point",
+   "label": "LESSON 4 · THE LIMITS",
+   "title": "0 of 100",
+   "subtitle": "Password guesses that worked",
+   "text": "Fast isn't magic.\nOne attack agent guessed\n100 times. None got in."
+  },
+  {
+   "type": "point",
+   "label": "LESSON 5 · THE FIX",
+   "title": "Basics, faster",
+   "subtitle": "Microsoft's advice",
+   "text": "Phishing-proof sign-in.\nFewer apps on the internet.\nPatch in days, not months.",
+   "tip": "Start with admin accounts."
+  },
+  {
+   "type": "cta",
+   "title": "Where is your\ncompany exposed?",
+   "text": "We help small teams find out.\nWrite to\n*hello*@tinyrobotcompany.io"
+  }
+ ]
+}
